@@ -104,6 +104,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to explore t
 
 ---
 
-## 🔒 Security
 
-Sensitive credentials, API keys, database binaries, and environment variables are strictly ignored via `.gitignore` and must never be committed to source control.
