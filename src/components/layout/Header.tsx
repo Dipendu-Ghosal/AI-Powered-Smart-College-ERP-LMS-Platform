@@ -1,40 +1,54 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Search,
   Bell,
   Shield,
-  GraduationCap,
   Sparkles,
   ChevronDown,
-  LogOut,
-  UserCheck,
   Check,
+  Moon,
+  Sun,
+  Clock,
 } from "lucide-react";
 import { useAuth, UserRole } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { Badge } from "@/components/ui/Badge";
 import { useRouter } from "next/navigation";
 
 export function Header() {
   const { user, switchRole } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const [showRoleMenu, setShowRoleMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [currentTime, setCurrentTime] = useState<string>("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setCurrentTime(
+        now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      );
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
   const ROLES_LIST: { role: UserRole; title: string; desc: string; color: string }[] = [
-    { role: "STUDENT", title: "Student Portal", desc: "Student (CSE Sem 7)", color: "text-indigo-600 font-bold" },
-    { role: "FACULTY", title: "Faculty Workspace", desc: "Dr. Radhika Sen (Assoc. Prof)", color: "text-emerald-600 font-bold" },
-    { role: "HOD", title: "HOD Analytics", desc: "Dr. Amitav Roy (HOD CSE)", color: "text-purple-600 font-bold" },
-    { role: "ADMIN", title: "University Admin", desc: "Principal S. K. Mukherjee", color: "text-amber-600 font-bold" },
-    { role: "PLACEMENT_OFFICER", title: "Placement Cell", desc: "Prof. Priya Verma (TPO)", color: "text-rose-600 font-bold" },
-    { role: "LIBRARIAN", title: "Library Desk", desc: "M. K. Nandi (Chief Librarian)", color: "text-cyan-600 font-bold" },
+    { role: "STUDENT", title: "Student Portal", desc: "Student (CSE Sem 7)", color: "text-indigo-600 dark:text-indigo-400 font-bold" },
+    { role: "FACULTY", title: "Faculty Workspace", desc: "Dr. Radhika Sen (Assoc. Prof)", color: "text-emerald-600 dark:text-emerald-400 font-bold" },
+    { role: "HOD", title: "HOD Analytics", desc: "Dr. Amitav Roy (HOD CSE)", color: "text-purple-600 dark:text-purple-400 font-bold" },
+    { role: "ADMIN", title: "University Admin", desc: "Principal S. K. Mukherjee", color: "text-amber-600 dark:text-amber-400 font-bold" },
+    { role: "PLACEMENT_OFFICER", title: "Placement Cell", desc: "Prof. Priya Verma (TPO)", color: "text-rose-600 dark:text-rose-400 font-bold" },
+    { role: "LIBRARIAN", title: "Library Desk", desc: "M. K. Nandi (Chief Librarian)", color: "text-cyan-600 dark:text-cyan-400 font-bold" },
   ];
 
   const handleRoleSelect = (role: UserRole) => {
     switchRole(role);
     setShowRoleMenu(false);
-    // Route to appropriate portal
     if (role === "STUDENT") router.push("/student/dashboard");
     else if (role === "FACULTY") router.push("/faculty/dashboard");
     else if (role === "HOD") router.push("/hod/dashboard");
@@ -50,55 +64,75 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur-md px-4 lg:px-8 shadow-xs">
-      {/* Left: Quick Search Button */}
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-border/80 bg-card/85 backdrop-blur-xl px-4 lg:px-8 shadow-xs">
+      {/* Left: Quick Search Button & Status */}
       <div className="flex items-center gap-4">
         <button
           onClick={() => {
             const event = new KeyboardEvent("keydown", { key: "k", ctrlKey: true });
             window.dispatchEvent(event);
           }}
-          className="flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-slate-100/80 border border-slate-200/80 hover:border-indigo-500/40 text-xs text-slate-500 hover:text-slate-800 transition-all group shadow-xs"
+          className="flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-secondary/80 border border-border/80 hover:border-indigo-500/40 text-xs text-muted-foreground hover:text-foreground transition-all group shadow-xs cursor-pointer"
         >
-          <Search className="h-4 w-4 text-indigo-600 group-hover:scale-110 transition-transform" />
-          <span className="hidden sm:inline">Search courses, AI agents, library, results...</span>
-          <span className="sm:hidden">Search...</span>
-          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white text-[10px] font-semibold text-slate-500 border border-slate-200 shadow-xs">
-            Ctrl K
+          <Search className="h-4 w-4 text-indigo-500 group-hover:scale-110 transition-transform" />
+          <span className="hidden sm:inline font-medium">Search modules, agents, courses...</span>
+          <span className="sm:hidden font-medium">Search...</span>
+          <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-card text-[10px] font-mono font-bold text-muted-foreground border border-border shadow-xs">
+            ⌘K
           </kbd>
         </button>
 
-        {/* Live Academic Semester Badge */}
-        <div className="hidden xl:flex items-center gap-2">
+        {/* Live Academic Semester Badge & Real-time Clock */}
+        <div className="hidden xl:flex items-center gap-2.5">
           <Badge variant="success" size="sm" dot>
             AY 2026-27 (Odd Sem)
           </Badge>
-          <Badge variant="purple" size="sm">
-            <Sparkles className="h-3 w-3 mr-1" />
-            Gemini 1.5 Active
+          <Badge variant="ai" size="sm">
+            <Sparkles className="h-3 w-3 mr-1 text-pink-500" />
+            Gemini 2.5 Flash Active
           </Badge>
+          {currentTime && (
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono bg-secondary/60 px-2.5 py-1 rounded-full border border-border/60">
+              <Clock className="h-3 w-3 text-indigo-500" />
+              <span>{currentTime}</span>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Right: Actions, Role Switcher & Profile */}
-      <div className="flex items-center gap-3">
+      {/* Right: Theme Toggle, Notifications, Role Switcher & Profile */}
+      <div className="flex items-center gap-2.5">
+        {/* Theme Toggle Button */}
+        <button
+          onClick={toggleTheme}
+          className="p-2 rounded-xl border border-border/80 bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          aria-label="Toggle theme"
+        >
+          {theme === "light" ? (
+            <Moon className="h-4 w-4 text-slate-700" />
+          ) : (
+            <Sun className="h-4 w-4 text-amber-400" />
+          )}
+        </button>
+
         {/* Quick Role Switcher Pill Dropdown */}
         <div className="relative">
           <button
             onClick={() => setShowRoleMenu((v) => !v)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 hover:bg-indigo-100/80 transition-all text-xs font-bold text-indigo-700 shadow-xs"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 hover:bg-indigo-500/15 transition-all text-xs font-bold text-indigo-700 dark:text-indigo-300 shadow-xs cursor-pointer"
           >
-            <Shield className="h-3.5 w-3.5 text-indigo-600" />
-            <span className="hidden md:inline font-medium text-slate-600">Role:</span>
+            <Shield className="h-3.5 w-3.5 text-indigo-500" />
+            <span className="hidden md:inline font-medium text-muted-foreground">Role:</span>
             <span>{user.role}</span>
-            <ChevronDown className="h-3.5 w-3.5 text-indigo-600" />
+            <ChevronDown className="h-3.5 w-3.5 text-indigo-500" />
           </button>
 
           {showRoleMenu && (
-            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white p-2 shadow-xl border border-slate-200 z-50 animate-fade-in space-y-1">
-              <div className="px-3 py-2 border-b border-slate-100">
-                <p className="text-xs font-bold text-slate-900">Switch Active Demo Role</p>
-                <p className="text-[11px] text-slate-500">Test the system as any campus role</p>
+            <div className="absolute right-0 mt-2 w-72 rounded-3xl bg-card p-2 shadow-2xl border border-border z-50 animate-fade-in space-y-1">
+              <div className="px-3 py-2 border-b border-border/60">
+                <p className="text-xs font-bold text-foreground font-heading">Switch Active Demo Role</p>
+                <p className="text-[11px] text-muted-foreground">Test the system as any campus role</p>
               </div>
 
               {ROLES_LIST.map((item) => {
@@ -107,15 +141,15 @@ export function Header() {
                   <button
                     key={item.role}
                     onClick={() => handleRoleSelect(item.role)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-slate-50 transition-colors group"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-2xl text-left hover:bg-secondary transition-colors group cursor-pointer"
                   >
                     <div>
                       <p className={`text-xs font-semibold ${item.color}`}>
                         {item.title}
                       </p>
-                      <p className="text-[11px] text-slate-500">{item.desc}</p>
+                      <p className="text-[11px] text-muted-foreground">{item.desc}</p>
                     </div>
-                    {isActive && <Check className="h-4 w-4 text-emerald-600" />}
+                    {isActive && <Check className="h-4 w-4 text-emerald-500 shrink-0" />}
                   </button>
                 );
               })}
@@ -127,29 +161,30 @@ export function Header() {
         <div className="relative">
           <button
             onClick={() => setShowNotifications((v) => !v)}
-            className="relative p-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors"
+            className="relative p-2 rounded-xl border border-border/80 bg-secondary/60 hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            aria-label="View notifications"
           >
-            <Bell className="h-4 w-4 text-slate-700" />
+            <Bell className="h-4 w-4" />
             <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-white p-3 shadow-xl border border-slate-200 z-50 animate-fade-in space-y-2">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span className="text-xs font-bold text-slate-900">Notifications</span>
-                <span className="text-[10px] text-indigo-600 font-bold cursor-pointer hover:underline">Mark all read</span>
+            <div className="absolute right-0 mt-2 w-80 rounded-3xl bg-card p-3 shadow-2xl border border-border z-50 animate-fade-in space-y-2">
+              <div className="flex items-center justify-between pb-2 border-b border-border/60">
+                <span className="text-xs font-bold text-foreground font-heading">Notifications</span>
+                <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold cursor-pointer hover:underline">Mark all read</span>
               </div>
               <div className="space-y-1.5 max-h-64 overflow-y-auto">
                 {NOTIFICATIONS.map((n, idx) => (
                   <div
                     key={idx}
-                    className="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100/80 border border-slate-100 transition-colors"
+                    className="p-2.5 rounded-2xl bg-secondary/50 hover:bg-secondary border border-border/60 transition-colors"
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold text-slate-900">{n.title}</p>
-                      <span className="text-[10px] text-slate-400">{n.time}</span>
+                      <p className="text-xs font-bold text-foreground">{n.title}</p>
+                      <span className="text-[10px] text-muted-foreground">{n.time}</span>
                     </div>
-                    <p className="text-[11px] text-slate-600 mt-0.5">{n.text}</p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5">{n.text}</p>
                   </div>
                 ))}
               </div>
@@ -158,8 +193,8 @@ export function Header() {
         </div>
 
         {/* User Avatar & Info */}
-        <div className="flex items-center gap-3 pl-2 border-l border-slate-200">
-          <div className="relative h-8 w-8 rounded-xl overflow-hidden border border-indigo-200 shadow-xs">
+        <div className="flex items-center gap-3 pl-2 border-l border-border/80">
+          <div className="relative h-8 w-8 rounded-xl overflow-hidden border border-indigo-500/30 shadow-xs">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={user.avatar}
@@ -168,8 +203,8 @@ export function Header() {
             />
           </div>
           <div className="hidden lg:block text-left">
-            <p className="text-xs font-bold text-slate-900 leading-tight">{user.name}</p>
-            <p className="text-[10px] text-indigo-600 font-semibold">
+            <p className="text-xs font-bold text-foreground leading-tight font-heading">{user.name}</p>
+            <p className="text-[10px] text-indigo-600 dark:text-indigo-400 font-semibold font-mono">
               {user.departmentCode} • {user.rollNumber || user.employeeId}
             </p>
           </div>

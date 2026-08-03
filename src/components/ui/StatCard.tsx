@@ -23,46 +23,56 @@ export function StatCard({
   subtitle,
   icon,
   trend,
-  badgeColor = "from-indigo-50 to-purple-50 border-indigo-100 text-indigo-600",
+  badgeColor = "from-indigo-500/15 to-purple-500/15 border-indigo-500/25 text-indigo-600 dark:text-indigo-400",
   className,
   glow = false,
 }: StatCardProps) {
   return (
-    <Card className={cn("p-5 relative overflow-hidden bg-white border border-slate-200/80 shadow-xs hover:shadow-md transition-all", className)} glow={glow}>
-      <div className="flex items-start justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+    <Card
+      className={cn(
+        "p-5 relative overflow-hidden transition-all duration-200 group hover:-translate-y-1",
+        className
+      )}
+      glow={glow}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="space-y-1.5 flex-1 min-w-0">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground truncate">
             {title}
           </p>
           <div className="flex items-baseline gap-2">
-            <h3 className="text-2xl font-bold tracking-tight text-slate-900">{value}</h3>
+            <h3 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground font-heading">
+              {value}
+            </h3>
           </div>
           {subtitle && (
-            <p className="text-xs text-slate-500">{subtitle}</p>
+            <p className="text-xs text-muted-foreground truncate">{subtitle}</p>
           )}
           {trend && (
-            <div className="flex items-center gap-1 text-xs pt-1">
-              {trend.positive ? (
-                <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />
-              ) : (
-                <TrendingDown className="h-3.5 w-3.5 text-rose-600" />
-              )}
+            <div className="flex items-center gap-1.5 text-xs pt-1">
               <span
                 className={cn(
-                  "font-bold",
-                  trend.positive ? "text-emerald-600" : "text-rose-600"
+                  "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold border",
+                  trend.positive
+                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+                    : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20"
                 )}
               >
+                {trend.positive ? (
+                  <TrendingUp className="h-3 w-3" />
+                ) : (
+                  <TrendingDown className="h-3 w-3" />
+                )}
                 {trend.value}
               </span>
-              <span className="text-slate-400 text-[11px]">vs last term</span>
+              <span className="text-muted-foreground text-[11px]">vs last term</span>
             </div>
           )}
         </div>
 
         <div
           className={cn(
-            "p-3 rounded-2xl border bg-gradient-to-br shadow-xs",
+            "p-3 rounded-2xl border bg-gradient-to-br shadow-xs shrink-0 transition-transform group-hover:scale-105",
             badgeColor
           )}
         >

@@ -164,14 +164,13 @@ Try asking anything or select a recommended prompt below.`,
 
   // Helper to parse interactive quiz if returned as JSON
   const renderMessageContent = (content: string, msgId: string) => {
-    // Check if JSON array for quiz
     if (content.trim().startsWith("[") && content.trim().endsWith("]")) {
       try {
         const quizItems = JSON.parse(content);
         if (Array.isArray(quizItems) && quizItems[0]?.question) {
           return (
             <div className="space-y-4 my-2">
-              <div className="flex items-center justify-between p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-300">
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
                 <span>🎯 Interactive AI Quiz Mode ({quizItems.length} Questions)</span>
                 <span>Test your mastery</span>
               </div>
@@ -181,18 +180,18 @@ Try asking anything or select a recommended prompt below.`,
                 const isCorrect = selectedOption === q.correctIndex;
 
                 return (
-                  <div key={qIdx} className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs space-y-3">
-                    <p className="text-sm font-bold text-slate-900">
+                  <div key={qIdx} className="p-4 rounded-2xl bg-card border border-border shadow-xs space-y-3">
+                    <p className="text-sm font-bold text-foreground font-heading">
                       {qIdx + 1}. {q.question}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {q.options?.map((opt: string, optIdx: number) => {
-                        let optClass = "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200";
+                        let optClass = "bg-secondary/60 hover:bg-secondary text-foreground border-border/80";
                         if (isAnswered) {
                           if (optIdx === q.correctIndex) {
-                            optClass = "bg-emerald-50 border-emerald-300 text-emerald-800 font-bold shadow-xs";
+                            optClass = "bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-bold shadow-xs";
                           } else if (selectedOption === optIdx) {
-                            optClass = "bg-rose-50 border-rose-300 text-rose-800";
+                            optClass = "bg-rose-500/15 border-rose-500/30 text-rose-700 dark:text-rose-300";
                           }
                         }
 
@@ -204,21 +203,21 @@ Try asking anything or select a recommended prompt below.`,
                               setQuizScore((prev) => ({ ...prev, [qIdx]: optIdx }))
                             }
                             className={cn(
-                              "p-2.5 rounded-lg border text-left text-xs transition-all flex items-center justify-between font-medium",
+                              "p-3 rounded-xl border text-left text-xs transition-all flex items-center justify-between font-medium cursor-pointer",
                               optClass
                             )}
                           >
                             <span>{opt}</span>
                             {isAnswered && optIdx === q.correctIndex && (
-                              <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             )}
                           </button>
                         );
                       })}
                     </div>
                     {isAnswered && q.explanation && (
-                      <div className="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-slate-700">
-                        <strong className="text-indigo-700">Explanation: </strong>
+                      <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-foreground">
+                        <strong className="text-indigo-600 dark:text-indigo-400">Explanation: </strong>
                         {q.explanation}
                       </div>
                     )}
@@ -233,9 +232,8 @@ Try asking anything or select a recommended prompt below.`,
       }
     }
 
-    // Standard markdown rendering
     return (
-      <div className="prose prose-sm max-w-none space-y-3 text-slate-800 leading-relaxed font-sans whitespace-pre-wrap">
+      <div className="prose prose-sm max-w-none space-y-3 text-foreground leading-relaxed font-sans whitespace-pre-wrap">
         {content}
       </div>
     );
@@ -244,13 +242,13 @@ Try asking anything or select a recommended prompt below.`,
   return (
     <div className="flex flex-col lg:flex-row h-[calc(100vh-7.5rem)] gap-4 animate-fade-in">
       {/* 1. Left Sidebar: 14 Specialized AI Agent Selector */}
-      <div className="w-full lg:w-80 flex flex-col bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden shrink-0">
-        <div className="p-4 border-b border-slate-100 bg-slate-50/70">
+      <div className="w-full lg:w-80 flex flex-col bg-card rounded-3xl border border-border/80 shadow-xs overflow-hidden shrink-0">
+        <div className="p-4 border-b border-border/60 bg-secondary/40">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-sm font-bold text-slate-900">14 Academic AI Agents</h2>
+            <Sparkles className="h-5 w-5 text-indigo-500" />
+            <h2 className="text-sm font-bold text-foreground font-heading">14 Academic AI Agents</h2>
           </div>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <p className="text-[11px] text-muted-foreground mt-0.5">
             Select an assistant for specialized tutoring
           </p>
         </div>
@@ -263,27 +261,27 @@ Try asking anything or select a recommended prompt below.`,
                 key={key}
                 onClick={() => setSelectedAgentKey(key)}
                 className={cn(
-                  "w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-all group",
+                  "w-full flex items-center gap-3 p-2.5 rounded-2xl text-left transition-all group cursor-pointer",
                   isSelected
-                    ? "bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold shadow-xs"
-                    : "hover:bg-slate-100/80 text-slate-600 hover:text-slate-900 border border-transparent"
+                    ? "bg-indigo-500/10 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 font-bold shadow-xs"
+                    : "hover:bg-secondary/70 text-muted-foreground hover:text-foreground border border-transparent"
                 )}
               >
                 <div
                   className={cn(
-                    "p-2 rounded-lg border",
+                    "p-2 rounded-xl border transition-colors shrink-0",
                     isSelected
-                      ? "bg-white border-indigo-200 text-indigo-600 shadow-xs"
-                      : "bg-slate-100 border-slate-200 text-slate-500 group-hover:text-indigo-600"
+                      ? "bg-card border-indigo-500/30 text-indigo-600 dark:text-indigo-400 shadow-xs"
+                      : "bg-secondary border-border text-muted-foreground group-hover:text-indigo-500"
                   )}
                 >
                   {getAgentIcon(key)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-bold truncate">
+                  <p className="text-xs font-bold truncate font-heading">
                     {agent.name}
                   </p>
-                  <p className="text-[10px] text-slate-400 truncate">
+                  <p className="text-[10px] text-muted-foreground truncate">
                     {agent.role}
                   </p>
                 </div>
@@ -294,23 +292,23 @@ Try asking anything or select a recommended prompt below.`,
       </div>
 
       {/* 2. Main Chat Canvas */}
-      <div className="flex-1 flex flex-col bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden relative">
+      <div className="flex-1 flex flex-col bg-card rounded-3xl border border-border/80 shadow-xs overflow-hidden relative">
         {/* Active Agent Banner */}
-        <div className="p-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+        <div className="p-4 border-b border-border/60 bg-secondary/40 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 shadow-xs">
+            <div className="p-2.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-400 shadow-xs">
               {getAgentIcon(selectedAgentKey)}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-bold text-foreground font-heading">
                   {activeAgent.name}
                 </h3>
-                <Badge variant="purple" size="sm">
+                <Badge variant="ai" size="sm">
                   {activeAgent.role}
                 </Badge>
               </div>
-              <p className="text-[11px] text-slate-500 line-clamp-1">
+              <p className="text-[11px] text-muted-foreground line-clamp-1">
                 {activeAgent.description}
               </p>
             </div>
@@ -337,7 +335,7 @@ Try asking anything or select a recommended prompt below.`,
         </div>
 
         {/* Message Stream */}
-        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-slate-50/30">
+        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-secondary/20">
           {messages.map((msg) => {
             const isAi = msg.role === "assistant";
             return (
@@ -350,10 +348,10 @@ Try asking anything or select a recommended prompt below.`,
               >
                 <div
                   className={cn(
-                    "h-8 w-8 rounded-xl flex items-center justify-center shrink-0 border text-xs font-bold",
+                    "h-8 w-8 rounded-xl flex items-center justify-center shrink-0 border text-xs font-bold shadow-xs",
                     isAi
-                      ? "bg-gradient-to-br from-indigo-600 to-purple-600 text-white border-indigo-400 shadow-xs"
-                      : "bg-slate-200 text-slate-700 border-slate-300"
+                      ? "bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 text-white border-indigo-400"
+                      : "bg-secondary text-foreground border-border"
                   )}
                 >
                   {isAi ? <Bot className="h-4 w-4" /> : <User className="h-4 w-4" />}
@@ -362,10 +360,10 @@ Try asking anything or select a recommended prompt below.`,
                 <div className="space-y-1.5 flex-1">
                   <div
                     className={cn(
-                      "p-4 rounded-2xl text-sm relative group transition-all",
+                      "p-4 rounded-3xl text-sm relative group transition-all",
                       isAi
-                        ? "bg-white border border-slate-200 shadow-xs text-slate-800"
-                        : "bg-indigo-600 text-white border border-indigo-600 shadow-xs ml-auto"
+                        ? "bg-card border border-border/80 shadow-xs text-foreground"
+                        : "bg-indigo-600 text-white border border-indigo-600 shadow-md ml-auto"
                     )}
                   >
                     {renderMessageContent(msg.content, msg.id)}
@@ -373,11 +371,12 @@ Try asking anything or select a recommended prompt below.`,
                     {isAi && (
                       <button
                         onClick={() => handleCopy(msg.id, msg.content)}
-                        className="absolute top-3 right-3 p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 opacity-0 group-hover:opacity-100 transition-opacity border border-slate-200"
+                        className="absolute top-3 right-3 p-1.5 rounded-xl bg-secondary hover:bg-muted text-muted-foreground hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity border border-border cursor-pointer"
                         title="Copy to clipboard"
+                        aria-label="Copy message"
                       >
                         {copiedId === msg.id ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          <Check className="h-3.5 w-3.5 text-emerald-500" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
@@ -386,7 +385,7 @@ Try asking anything or select a recommended prompt below.`,
                   </div>
                   <span
                     className={cn(
-                      "text-[10px] text-slate-400 px-2 block",
+                      "text-[10px] text-muted-foreground px-2 block font-mono",
                       !isAi && "text-right"
                     )}
                   >
@@ -399,14 +398,14 @@ Try asking anything or select a recommended prompt below.`,
 
           {isLoading && (
             <div className="flex gap-3 max-w-2xl mr-auto animate-fade-in">
-              <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center shrink-0 border border-indigo-400 shadow-xs">
+              <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 text-white flex items-center justify-center shrink-0 border border-indigo-400 shadow-xs">
                 <Bot className="h-4 w-4 animate-spin" />
               </div>
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center gap-3">
-                <div className="h-2 w-2 rounded-full bg-indigo-600 animate-bounce" />
-                <div className="h-2 w-2 rounded-full bg-purple-600 animate-bounce [animation-delay:0.2s]" />
-                <div className="h-2 w-2 rounded-full bg-pink-600 animate-bounce [animation-delay:0.4s]" />
-                <span className="text-xs text-slate-500 font-medium">
+              <div className="p-4 rounded-3xl bg-card border border-border/80 shadow-xs flex items-center gap-3">
+                <div className="h-2 w-2 rounded-full bg-indigo-500 animate-bounce" />
+                <div className="h-2 w-2 rounded-full bg-purple-500 animate-bounce [animation-delay:0.2s]" />
+                <div className="h-2 w-2 rounded-full bg-pink-500 animate-bounce [animation-delay:0.4s]" />
+                <span className="text-xs text-muted-foreground font-medium">
                   {activeAgent.name} is thinking...
                 </span>
               </div>
@@ -418,17 +417,17 @@ Try asking anything or select a recommended prompt below.`,
 
         {/* 3. Sample Prompts Ribbon */}
         {activeAgent.samplePrompts && activeAgent.samplePrompts.length > 0 && (
-          <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex items-center gap-2 overflow-x-auto">
-            <span className="text-[10px] font-bold text-slate-500 flex items-center gap-1 shrink-0 uppercase tracking-wider">
+          <div className="px-4 py-2 bg-secondary/40 border-t border-border/60 flex items-center gap-2 overflow-x-auto">
+            <span className="text-[10px] font-bold text-muted-foreground flex items-center gap-1 shrink-0 uppercase tracking-wider font-mono">
               <Lightbulb className="h-3 w-3 text-amber-500" /> Quick Prompts:
             </span>
             {activeAgent.samplePrompts.map((prompt, pIdx) => (
               <button
                 key={pIdx}
                 onClick={() => handleSendMessage(prompt)}
-                className="px-2.5 py-1 rounded-lg text-xs bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all flex items-center gap-1.5 shadow-xs font-medium"
+                className="px-3 py-1 rounded-xl text-xs bg-card hover:bg-indigo-500/10 border border-border/80 hover:border-indigo-500/30 text-foreground hover:text-indigo-600 dark:hover:text-indigo-400 whitespace-nowrap transition-all flex items-center gap-1.5 shadow-xs font-medium cursor-pointer"
               >
-                <Zap className="h-3 w-3 text-indigo-600" />
+                <Zap className="h-3 w-3 text-indigo-500" />
                 <span>{prompt}</span>
               </button>
             ))}
@@ -436,20 +435,20 @@ Try asking anything or select a recommended prompt below.`,
         )}
 
         {/* 4. Chat Input Bar */}
-        <div className="p-3 md:p-4 bg-white border-t border-slate-200">
+        <div className="p-3 md:p-4 bg-card border-t border-border/60">
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSendMessage();
             }}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2.5"
           >
             <input
               type="text"
               placeholder={`Ask ${activeAgent.name} anything... (e.g. explain concepts, generate quizzes, review code)`}
               value={inputMessage}
               onChange={(e) => setInputMessage(e.target.value)}
-              className="flex-1 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all shadow-xs"
+              className="flex-1 px-4 py-3 rounded-2xl bg-secondary/60 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:border-indigo-500 focus:outline-none transition-all shadow-xs"
             />
             <Button
               type="submit"

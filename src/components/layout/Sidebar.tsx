@@ -17,13 +17,11 @@ import {
   DollarSign,
   Building,
   Users,
-  MessageSquare,
   LifeBuoy,
   ChevronLeft,
   ChevronRight,
   Shield,
   Layers,
-  Settings,
   Flame,
   TrendingUp,
 } from "lucide-react";
@@ -57,7 +55,7 @@ export function Sidebar() {
           items: [
             { title: "Dashboard", href: "/student/dashboard", icon: <LayoutDashboard className="h-4 w-4" /> },
             { title: "LMS & Courses", href: "/student/courses", icon: <BookOpen className="h-4 w-4" />, badge: "4 Active" },
-            { title: "14-Agent AI Hub", href: "/student/ai-tutor", icon: <Sparkles className="h-4 w-4 text-pink-500" />, badge: "Gemini", badgeColor: "bg-pink-50 text-pink-700 border-pink-200" },
+            { title: "14-Agent AI Hub", href: "/student/ai-tutor", icon: <Sparkles className="h-4 w-4 text-pink-500" />, badge: "Gemini", badgeColor: "bg-pink-500/10 text-pink-700 dark:text-pink-300 border-pink-500/25" },
             { title: "Attendance Track", href: "/student/attendance", icon: <CheckCircle2 className="h-4 w-4" />, badge: "88%" },
           ],
         },
@@ -162,22 +160,22 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "relative flex flex-col border-r border-slate-200/80 bg-white transition-all duration-300 z-20 select-none shadow-xs",
+        "relative flex flex-col border-r border-border/80 bg-card text-card-foreground transition-all duration-300 z-20 select-none shadow-xs shrink-0",
         isCollapsed ? "w-20" : "w-64"
       )}
     >
       {/* Brand Header */}
-      <div className="flex h-16 items-center justify-between px-4 border-b border-slate-100">
+      <div className="flex h-16 items-center justify-between px-4 border-b border-border/60">
         <Link href="/" className="flex items-center gap-3 overflow-hidden">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 shadow-md shadow-indigo-500/20 shrink-0">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 shadow-md shadow-indigo-500/25 shrink-0 border border-white/20">
             <GraduationCap className="h-5 w-5 text-white" />
           </div>
           {!isCollapsed && (
             <div className="flex flex-col">
-              <span className="font-black text-sm tracking-tight text-slate-900 flex items-center gap-1">
-                SMART <span className="text-indigo-600 font-bold">ERP+LMS</span>
+              <span className="font-extrabold text-sm tracking-tight text-foreground font-heading flex items-center gap-1">
+                SMART <span className="text-gradient-ai font-extrabold">ERP+LMS</span>
               </span>
-              <span className="text-[10px] text-slate-400 tracking-wider font-semibold">
+              <span className="text-[10px] text-muted-foreground tracking-wider font-semibold">
                 AI DIGITAL CAMPUS
               </span>
             </div>
@@ -186,7 +184,8 @@ export function Sidebar() {
 
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="rounded-lg p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 hidden md:block transition-colors"
+          className="rounded-xl p-1.5 text-muted-foreground hover:text-foreground hover:bg-secondary hidden md:block transition-colors cursor-pointer"
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {isCollapsed ? (
             <ChevronRight className="h-4 w-4" />
@@ -201,7 +200,7 @@ export function Sidebar() {
         {sections.map((section, sIdx) => (
           <div key={sIdx} className="space-y-1">
             {!isCollapsed && (
-              <p className="px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <p className="px-3 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                 {section.title}
               </p>
             )}
@@ -212,17 +211,17 @@ export function Sidebar() {
                   key={iIdx}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all group relative",
+                    "flex items-center gap-3 px-3 py-2 rounded-2xl text-xs font-semibold transition-all group relative",
                     isActive
-                      ? "bg-indigo-50 text-indigo-700 border border-indigo-200/80 shadow-xs font-bold"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100/80"
+                      ? "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 shadow-xs font-bold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/70 border border-transparent"
                   )}
                   title={isCollapsed ? item.title : undefined}
                 >
                   <span
                     className={cn(
                       "shrink-0 transition-transform group-hover:scale-110",
-                      isActive ? "text-indigo-600" : "text-slate-500"
+                      isActive ? "text-indigo-600 dark:text-indigo-400" : "text-muted-foreground"
                     )}
                   >
                     {item.icon}
@@ -233,8 +232,8 @@ export function Sidebar() {
                   {!isCollapsed && item.badge && (
                     <span
                       className={cn(
-                        "px-1.5 py-0.5 rounded-full text-[10px] font-bold border",
-                        item.badgeColor || "bg-indigo-50 text-indigo-700 border-indigo-200"
+                        "px-2 py-0.5 rounded-full text-[10px] font-bold border",
+                        item.badgeColor || "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25"
                       )}
                     >
                       {item.badge}
@@ -249,12 +248,12 @@ export function Sidebar() {
 
       {/* Footer Streak Banner */}
       {!isCollapsed && (
-        <div className="p-3 m-3 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 shadow-xs">
+        <div className="p-3.5 m-3 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/20 shadow-xs">
           <div className="flex items-center gap-2">
             <Flame className="h-4 w-4 text-amber-500 animate-pulse" />
-            <span className="text-xs font-bold text-slate-900">12 Day Streak!</span>
+            <span className="text-xs font-bold text-foreground font-heading">12 Day Streak!</span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-muted-foreground mt-1">
             Top 5% student in active problem solving & notes.
           </p>
         </div>

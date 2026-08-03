@@ -37,15 +37,15 @@ export default function FeesPage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-emerald-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-emerald-950/80 via-teal-950/70 to-slate-950/90 border border-emerald-500/30 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Badge variant="warning" size="sm">
+            <Badge variant="warning" size="sm" dot>
               Odd Semester AY 2026-27
             </Badge>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading">
             University Fee Portal & Online Payment Gateway
           </h1>
           <p className="text-xs text-slate-300">
@@ -65,24 +65,24 @@ export default function FeesPage() {
 
       {/* 2. Current Outstanding Fee Card */}
       <Card glow className="p-6 space-y-4">
-        <div className="flex items-start justify-between pb-4 border-b border-border/50">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-border/60">
           <div>
-            <span className="text-xs font-bold text-indigo-400">Semester 7 B.Tech (CSE)</span>
-            <h3 className="text-lg font-bold text-foreground">Tuition & Institutional Fee Breakdown</h3>
-            <p className="text-xs text-muted-foreground">Due Date: <strong>November 15, 2026</strong></p>
+            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">Semester 7 B.Tech (CSE)</span>
+            <h3 className="text-lg font-bold text-foreground font-heading">Tuition & Institutional Fee Breakdown</h3>
+            <p className="text-xs text-muted-foreground">Due Date: <strong className="text-foreground">November 15, 2026</strong></p>
           </div>
 
-          <div className="text-right">
-            <span className="text-xs text-slate-500 font-medium">Total Payable</span>
-            <p className="text-3xl font-extrabold text-emerald-600">₹{totalAmount.toLocaleString()}</p>
+          <div className="text-left sm:text-right">
+            <span className="text-xs text-muted-foreground font-medium">Total Payable</span>
+            <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">₹{totalAmount.toLocaleString()}</p>
           </div>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {FEE_ITEMS.map((item, idx) => (
-            <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-              <span className="font-semibold text-slate-700">{item.title}</span>
-              <span className="font-mono font-bold text-slate-900">₹{item.amount.toLocaleString()}</span>
+            <div key={idx} className="flex items-center justify-between p-3.5 rounded-2xl bg-secondary/40 border border-border/80 text-xs">
+              <span className="font-semibold text-foreground">{item.title}</span>
+              <span className="font-mono font-bold text-foreground">₹{item.amount.toLocaleString()}</span>
             </div>
           ))}
         </div>
@@ -94,19 +94,19 @@ export default function FeesPage() {
           <CardTitle>Previous Payment Invoices & Receipts</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-secondary/40 border border-border/80">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200">
+              <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-slate-900">Semester 6 Tuition Fee Clearance</h4>
-                <p className="text-[11px] text-slate-500">Txn ID: TXN-99824 • Paid on March 04, 2026</p>
+                <h4 className="text-xs font-bold text-foreground font-heading">Semester 6 Tuition Fee Clearance</h4>
+                <p className="text-[11px] text-muted-foreground font-mono">Txn ID: TXN-99824 • Paid on March 04, 2026</p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="text-xs font-bold text-slate-900">₹58,000.00</span>
+              <span className="text-xs font-bold text-foreground font-mono">₹58,000.00</span>
               <Button variant="outline" size="sm" leftIcon={<Download className="h-3.5 w-3.5" />}>
                 Download GST Receipt
               </Button>
@@ -125,21 +125,21 @@ export default function FeesPage() {
         <div className="space-y-6 text-center">
           {paymentDone ? (
             <div className="space-y-2 py-6 animate-fade-in">
-              <div className="h-16 w-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+              <div className="h-16 w-16 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="h-8 w-8" />
               </div>
-              <h3 className="text-lg font-bold text-foreground">Payment Completed Successfully!</h3>
-              <p className="text-xs text-muted-foreground">Transaction ID: TXN-{Date.now()}</p>
+              <h3 className="text-lg font-bold text-foreground font-heading">Payment Completed Successfully!</h3>
+              <p className="text-xs text-muted-foreground font-mono">Transaction ID: TXN-{Date.now()}</p>
             </div>
           ) : (
             <>
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <span className="text-xs text-slate-500 font-medium">Amount to Pay</span>
-                <p className="text-3xl font-extrabold text-emerald-600">₹62,500.00</p>
-                <p className="text-[11px] text-indigo-600 font-semibold">Student • STU-2023-CSE-042</p>
+              <div className="p-4 rounded-2xl bg-secondary/60 border border-border space-y-1.5">
+                <span className="text-xs text-muted-foreground font-medium">Amount to Pay</span>
+                <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">₹62,500.00</p>
+                <p className="text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold font-mono">Student • STU-2023-CSE-042</p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white p-4 max-w-[180px] mx-auto rounded-2xl shadow-lg">
+              <div className="p-4 bg-white max-w-[180px] mx-auto rounded-2xl shadow-xl border border-border/40">
                 <QrCode className="h-36 w-36 text-slate-900 mx-auto" />
                 <p className="text-[10px] text-slate-800 font-bold mt-1">Scan via any UPI App</p>
               </div>

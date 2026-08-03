@@ -38,25 +38,25 @@ export default function TimetablePage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-blue-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-blue-950/80 via-indigo-950/70 to-slate-950/90 border border-blue-500/30 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Badge variant="default" size="sm">
+            <Badge variant="default" size="sm" dot>
               Batch: CSE-A (Semester 7)
             </Badge>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading">
             Academic Schedule & Timetable
           </h1>
-          <p className="text-xs text-indigo-100 font-normal">
+          <p className="text-xs text-slate-300">
             Real-time classroom allocations, lab practicals, and university hour distribution.
           </p>
         </div>
       </div>
 
       {/* 2. Day Selector Tabs */}
-      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-x-auto">
+      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-card border border-border/80 shadow-xs overflow-x-auto">
         {DAYS.map((day) => {
           const isSelected = selectedDay === day;
           return (
@@ -64,10 +64,10 @@ export default function TimetablePage() {
               key={day}
               onClick={() => setSelectedDay(day)}
               className={cn(
-                "flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition-all whitespace-nowrap",
+                "flex-1 py-2.5 px-4 rounded-xl text-xs font-bold font-heading transition-all whitespace-nowrap cursor-pointer",
                 isSelected
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
               )}
             >
               {day}
@@ -82,33 +82,33 @@ export default function TimetablePage() {
           <Card key={idx} className="p-5 hover:border-indigo-500/40 transition-all">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 font-bold text-xs shrink-0 flex flex-col items-center justify-center min-w-[100px]">
+                <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-400 font-bold text-xs shrink-0 flex flex-col items-center justify-center min-w-[110px] font-mono">
                   <Clock className="h-4 w-4 mb-1" />
                   <span>{slot.time.split("-")[0]}</span>
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-indigo-400">{slot.code}</span>
-                    <Badge variant={slot.type === "lab" ? "purple" : "default"} size="sm">
+                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">{slot.code}</span>
+                    <Badge variant={slot.type === "lab" ? "purple" : "default"} size="sm" dot>
                       {slot.type === "lab" ? "Laboratory Practical" : "Theory Lecture"}
                     </Badge>
                   </div>
-                  <h3 className="text-base font-bold text-foreground">{slot.subject}</h3>
+                  <h3 className="text-base font-bold text-foreground font-heading">{slot.subject}</h3>
                   <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground pt-1">
-                    <span className="flex items-center gap-1">
-                      <User className="h-3.5 w-3.5 text-slate-400" />
+                    <span className="flex items-center gap-1.5">
+                      <User className="h-3.5 w-3.5 text-muted-foreground" />
                       {slot.faculty}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-indigo-400" />
+                    <span className="flex items-center gap-1.5 font-mono">
+                      <MapPin className="h-3.5 w-3.5 text-indigo-500" />
                       {slot.room}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <Badge variant="success" size="sm">
+              <Badge variant="success" size="sm" dot>
                 Active Slot
               </Badge>
             </div>

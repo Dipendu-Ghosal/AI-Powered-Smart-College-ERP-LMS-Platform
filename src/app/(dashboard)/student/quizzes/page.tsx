@@ -103,13 +103,13 @@ export default function QuizzesPage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12 max-w-4xl mx-auto">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-purple-500/20 flex items-center justify-between">
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-purple-950/80 via-indigo-950/70 to-slate-950/90 border border-purple-500/30 shadow-2xl backdrop-blur-xl flex items-center justify-between">
         <div>
-          <Badge variant="purple" size="sm">
+          <Badge variant="purple" size="sm" dot>
             Live University Test Environment
           </Badge>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading mt-1">
             Adaptive Quizzes & Examination Portal
           </h1>
           <p className="text-xs text-slate-300">
@@ -120,12 +120,12 @@ export default function QuizzesPage() {
 
       {!isStarted && !isFinished ? (
         <Card className="p-8 text-center space-y-6">
-          <div className="h-16 w-16 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center mx-auto border border-purple-500/30">
+          <div className="h-16 w-16 rounded-2xl bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto border border-purple-500/30">
             <Award className="h-8 w-8" />
           </div>
 
           <div className="space-y-2 max-w-lg mx-auto">
-            <h2 className="text-xl font-bold text-foreground">
+            <h2 className="text-xl font-bold text-foreground font-heading">
               Mid-Term Diagnostic: Deep Learning & Optimizers
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -134,17 +134,17 @@ export default function QuizzesPage() {
           </div>
 
           <div className="grid grid-cols-3 gap-4 max-w-md mx-auto text-center pt-2">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-xs text-slate-500 font-medium">Questions</span>
-              <p className="text-lg font-bold text-slate-900">3</p>
+            <div className="p-4 rounded-2xl bg-secondary/40 border border-border/80">
+              <span className="text-xs text-muted-foreground font-medium">Questions</span>
+              <p className="text-lg font-bold text-foreground font-mono">3</p>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-xs text-slate-500 font-medium">Time Limit</span>
-              <p className="text-lg font-bold text-slate-900">5 Mins</p>
+            <div className="p-4 rounded-2xl bg-secondary/40 border border-border/80">
+              <span className="text-xs text-muted-foreground font-medium">Time Limit</span>
+              <p className="text-lg font-bold text-foreground font-mono">5 Mins</p>
             </div>
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-xs text-slate-500 font-medium">Total Marks</span>
-              <p className="text-lg font-bold text-slate-900">6.0</p>
+            <div className="p-4 rounded-2xl bg-secondary/40 border border-border/80">
+              <span className="text-xs text-muted-foreground font-medium">Total Marks</span>
+              <p className="text-lg font-bold text-foreground font-mono">6.0</p>
             </div>
           </div>
 
@@ -159,20 +159,20 @@ export default function QuizzesPage() {
         </Card>
       ) : isFinished ? (
         /* Result Screen */
-        <Card className="p-8 space-y-6 text-center animate-fade-in bg-white border border-slate-200 shadow-sm">
-          <div className="h-16 w-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto border border-emerald-200">
+        <Card className="p-8 space-y-6 text-center animate-fade-in">
+          <div className="h-16 w-16 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/30">
             <CheckCircle2 className="h-8 w-8" />
           </div>
 
           <div className="space-y-1">
-            <Badge variant="success" size="lg">
+            <Badge variant="success" size="lg" dot>
               Test Completed Successfully
             </Badge>
-            <h2 className="text-2xl font-extrabold text-slate-900 mt-2">
-              Your Final Score: {calculateScore()} / 6.0 Marks
+            <h2 className="text-2xl font-extrabold text-foreground font-heading mt-2">
+              Your Final Score: <span className="text-emerald-600 dark:text-emerald-400 font-mono">{calculateScore()} / 6.0 Marks</span>
             </h2>
-            <p className="text-xs text-slate-600">
-              Accuracy: {((calculateScore() / 6) * 100).toFixed(0)}% • Class Percentile: <strong>Top 5%</strong>
+            <p className="text-xs text-muted-foreground">
+              Accuracy: {((calculateScore() / 6) * 100).toFixed(0)}% • Class Percentile: <strong className="text-foreground">Top 5%</strong>
             </p>
           </div>
 
@@ -182,18 +182,18 @@ export default function QuizzesPage() {
               const userAns = selectedAnswers[idx];
               const isCorrect = userAns === q.correct;
               return (
-                <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div key={idx} className="p-4 rounded-2xl bg-secondary/40 border border-border/80 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-700">Question {idx + 1}</span>
-                    <Badge variant={isCorrect ? "success" : "danger"} size="sm">
+                    <span className="text-xs font-bold text-foreground font-mono">Question {idx + 1}</span>
+                    <Badge variant={isCorrect ? "success" : "danger"} size="sm" dot>
                       {isCorrect ? "+2.0 Marks" : userAns !== undefined ? "-0.5 Marks" : "Unanswered"}
                     </Badge>
                   </div>
-                  <p className="text-sm font-semibold text-slate-900">{q.question}</p>
-                  <p className="text-xs text-emerald-700">
+                  <p className="text-sm font-semibold text-foreground font-heading">{q.question}</p>
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300">
                     <strong>Correct Answer: </strong> {q.options[q.correct]}
                   </p>
-                  <p className="text-[11px] text-slate-500">{q.explanation}</p>
+                  <p className="text-[11px] text-muted-foreground">{q.explanation}</p>
                 </div>
               );
             })}
@@ -216,23 +216,23 @@ export default function QuizzesPage() {
         </Card>
       ) : (
         /* Active Test Interface */
-        <Card className="p-6 space-y-6 bg-white border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-            <span className="text-xs font-bold text-slate-500">
+        <Card className="p-6 space-y-6">
+          <div className="flex items-center justify-between pb-4 border-b border-border/60">
+            <span className="text-xs font-bold text-muted-foreground font-mono">
               Question {currentIdx + 1} of {QUIZ_QUESTIONS.length}
             </span>
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
-              <Clock className="h-3.5 w-3.5 text-amber-600" />
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-700 dark:text-amber-300 font-mono">
+              <Clock className="h-3.5 w-3.5 text-amber-500" />
               <span>{formatTimer(timeLeft)}</span>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-foreground font-heading">
               {QUIZ_QUESTIONS[currentIdx].question}
             </h3>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {QUIZ_QUESTIONS[currentIdx].options.map((opt, optIdx) => {
                 const isSelected = selectedAnswers[currentIdx] === optIdx;
                 return (
@@ -242,21 +242,21 @@ export default function QuizzesPage() {
                       setSelectedAnswers((prev) => ({ ...prev, [currentIdx]: optIdx }))
                     }
                     className={cn(
-                      "w-full p-4 rounded-xl border text-left text-xs font-semibold transition-all flex items-center justify-between",
+                      "w-full p-4 rounded-2xl border text-left text-xs font-semibold transition-all flex items-center justify-between cursor-pointer",
                       isSelected
-                        ? "bg-indigo-50 border-indigo-300 text-indigo-700 font-bold shadow-xs"
-                        : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
+                        ? "bg-indigo-500/10 border-indigo-500/40 text-indigo-700 dark:text-indigo-300 font-bold shadow-xs"
+                        : "bg-secondary/40 hover:bg-secondary/80 border-border/80 text-foreground"
                     )}
                   >
                     <span>{opt}</span>
-                    {isSelected && <Check className="h-4 w-4 text-indigo-600" />}
+                    {isSelected && <Check className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-4 border-t border-border/50">
+          <div className="flex items-center justify-between pt-4 border-t border-border/60">
             <Button
               variant="outline"
               size="sm"

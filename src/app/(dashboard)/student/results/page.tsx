@@ -29,15 +29,15 @@ export default function ResultsPage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-indigo-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-indigo-950/80 via-purple-950/70 to-slate-950/90 border border-indigo-500/30 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Badge variant="purple" size="sm">
+            <Badge variant="purple" size="sm" dot>
               Academic Transcript
             </Badge>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading">
             Grade Cards & CGPA Transcript
           </h1>
           <p className="text-xs text-slate-300">
@@ -56,22 +56,23 @@ export default function ResultsPage() {
           title="Cumulative CGPA"
           value="8.92"
           subtitle="First Class with Distinction"
-          icon={<GraduationCap className="h-5 w-5 text-indigo-400" />}
+          icon={<GraduationCap className="h-5 w-5 text-indigo-500" />}
+          badgeColor="from-indigo-500/15 to-purple-500/15 border-indigo-500/25 text-indigo-600 dark:text-indigo-400"
           glow
         />
         <StatCard
           title="Total Earned Credits"
           value="116 Credits"
           subtitle="Out of 160 required"
-          icon={<Award className="h-5 w-5 text-emerald-400" />}
-          badgeColor="from-emerald-500/20 to-teal-500/20 border-emerald-500/30 text-emerald-400"
+          icon={<Award className="h-5 w-5 text-emerald-500" />}
+          badgeColor="from-emerald-500/15 to-teal-500/15 border-emerald-500/25 text-emerald-600 dark:text-emerald-400"
         />
         <StatCard
           title="Backlogs / Arrears"
           value="0"
           subtitle="Clean academic record"
-          icon={<CheckCircle2 className="h-5 w-5 text-cyan-400" />}
-          badgeColor="from-cyan-500/20 to-blue-500/20 border-cyan-500/30 text-cyan-400"
+          icon={<CheckCircle2 className="h-5 w-5 text-cyan-500" />}
+          badgeColor="from-cyan-500/15 to-blue-500/15 border-cyan-500/25 text-cyan-600 dark:text-cyan-400"
         />
       </div>
 
@@ -81,15 +82,15 @@ export default function ResultsPage() {
           <div className="flex items-center gap-2">
             <CardTitle>Semester-Wise Marksheet Breakdown</CardTitle>
           </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto">
+          <div className="flex items-center gap-2 overflow-x-auto">
             {SEMESTER_RESULTS.map((r) => (
               <button
                 key={r.sem}
                 onClick={() => setSelectedSem(r.sem)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold font-mono transition-all cursor-pointer ${
                   selectedSem === r.sem
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
+                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
+                    : "bg-secondary/60 text-muted-foreground hover:bg-secondary hover:text-foreground border border-border/60"
                 }`}
               >
                 Sem {r.sem} ({r.sgpa})
@@ -99,32 +100,32 @@ export default function ResultsPage() {
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left border border-slate-200 rounded-xl overflow-hidden">
-              <thead className="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+            <table className="w-full text-xs text-left border border-border/80 rounded-2xl overflow-hidden">
+              <thead className="bg-secondary text-foreground font-bold border-b border-border">
                 <tr>
-                  <th className="p-3">Course Code</th>
-                  <th className="p-3">Subject Name</th>
-                  <th className="p-3 text-center">Internal (30/50)</th>
-                  <th className="p-3 text-center">End Sem (70/50)</th>
-                  <th className="p-3 text-center">Total (100)</th>
-                  <th className="p-3 text-center">Letter Grade</th>
-                  <th className="p-3 text-center">Grade Points</th>
+                  <th className="p-3 font-heading">Course Code</th>
+                  <th className="p-3 font-heading">Subject Name</th>
+                  <th className="p-3 text-center font-heading">Internal (30/50)</th>
+                  <th className="p-3 text-center font-heading">End Sem (70/50)</th>
+                  <th className="p-3 text-center font-heading">Total (100)</th>
+                  <th className="p-3 text-center font-heading">Letter Grade</th>
+                  <th className="p-3 text-center font-heading">Grade Points</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border/60 font-mono">
                 {SEM_6_SUBJECTS.map((sub) => (
-                  <tr key={sub.code} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="p-3 font-bold text-indigo-600">{sub.code}</td>
-                    <td className="p-3 font-semibold text-slate-900">{sub.name}</td>
-                    <td className="p-3 text-center text-slate-600 font-medium">{sub.internal}</td>
-                    <td className="p-3 text-center text-slate-600 font-medium">{sub.endSem}</td>
-                    <td className="p-3 text-center font-bold text-slate-900">{sub.total}</td>
-                    <td className="p-3 text-center">
-                      <Badge variant={sub.grade === "O" ? "success" : "purple"} size="sm">
+                  <tr key={sub.code} className="hover:bg-secondary/30 transition-colors">
+                    <td className="p-3 font-bold text-indigo-600 dark:text-indigo-400">{sub.code}</td>
+                    <td className="p-3 font-semibold text-foreground font-sans">{sub.name}</td>
+                    <td className="p-3 text-center text-muted-foreground font-medium">{sub.internal}</td>
+                    <td className="p-3 text-center text-muted-foreground font-medium">{sub.endSem}</td>
+                    <td className="p-3 text-center font-bold text-foreground">{sub.total}</td>
+                    <td className="p-3 text-center font-sans">
+                      <Badge variant={sub.grade === "O" ? "success" : "purple"} size="sm" dot>
                         {sub.grade}
                       </Badge>
                     </td>
-                    <td className="p-3 text-center font-bold text-indigo-600">{sub.points}</td>
+                    <td className="p-3 text-center font-bold text-indigo-600 dark:text-indigo-400">{sub.points}</td>
                   </tr>
                 ))}
               </tbody>

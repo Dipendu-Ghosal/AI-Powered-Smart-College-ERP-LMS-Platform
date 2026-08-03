@@ -24,24 +24,24 @@ export default function HODDashboardPage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-purple-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-purple-950/80 via-indigo-950/70 to-slate-950/90 border border-purple-500/30 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Badge variant="purple" size="sm">
+            <Badge variant="purple" size="sm" dot>
               Department Governance • HOD Dr. Amitav Roy
             </Badge>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading">
             Computer Science & Engineering Analytics
           </h1>
           <p className="text-xs text-slate-300">
-            Overall Department Strength: <strong>480 Students</strong> across 4 Batches • 28 Faculty Members
+            Overall Department Strength: <strong className="text-purple-300">480 Students</strong> across 4 Batches • 28 Faculty Members
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <Badge variant="success" size="lg">
+          <Badge variant="success" size="lg" dot>
             Department Pass Rate: 94.2% (Tier-1)
           </Badge>
         </div>
@@ -53,29 +53,30 @@ export default function HODDashboardPage() {
           title="Department Pass Rate"
           value="94.2%"
           subtitle="+2.4% vs last academic year"
-          icon={<TrendingUp className="h-5 w-5 text-emerald-400" />}
-          badgeColor="from-emerald-500/20 to-teal-500/20 border-emerald-500/30 text-emerald-400"
+          icon={<TrendingUp className="h-5 w-5 text-emerald-500" />}
+          badgeColor="from-emerald-500/15 to-teal-500/15 border-emerald-500/25 text-emerald-600 dark:text-emerald-400"
           glow
         />
         <StatCard
           title="Active Research Papers"
           value="18"
           subtitle="Published in IEEE & Scopus"
-          icon={<BookOpen className="h-5 w-5 text-indigo-400" />}
+          icon={<BookOpen className="h-5 w-5 text-indigo-500" />}
+          badgeColor="from-indigo-500/15 to-purple-500/15 border-indigo-500/25 text-indigo-600 dark:text-indigo-400"
         />
         <StatCard
           title="Defaulter Risk Students"
           value="3 Students"
           subtitle="Alerted (<75% attendance)"
-          icon={<AlertTriangle className="h-5 w-5 text-amber-400" />}
-          badgeColor="from-amber-500/20 to-orange-500/20 border-amber-500/30 text-amber-400"
+          icon={<AlertTriangle className="h-5 w-5 text-amber-500" />}
+          badgeColor="from-amber-500/15 to-orange-500/15 border-amber-500/25 text-amber-600 dark:text-amber-400"
         />
         <StatCard
           title="Placement Conversion"
           value="87.4%"
           subtitle="Tier-1 Offers in Progress"
-          icon={<Award className="h-5 w-5 text-purple-400" />}
-          badgeColor="from-purple-500/20 to-pink-500/20 border-purple-500/30 text-purple-400"
+          icon={<Award className="h-5 w-5 text-purple-500" />}
+          badgeColor="from-purple-500/15 to-pink-500/15 border-purple-500/25 text-purple-600 dark:text-purple-400"
         />
       </div>
 
@@ -88,21 +89,21 @@ export default function HODDashboardPage() {
           {FACULTY.map((f, idx) => (
             <div
               key={idx}
-              className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+              className="p-4 rounded-2xl bg-secondary/40 border border-border/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-indigo-500/40 transition-all"
             >
               <div>
-                <h4 className="text-sm font-bold text-slate-900">{f.name}</h4>
-                <p className="text-xs text-slate-500">{f.subject}</p>
+                <h4 className="text-sm font-bold text-foreground font-heading">{f.name}</h4>
+                <p className="text-xs text-muted-foreground">{f.subject}</p>
               </div>
 
-              <div className="flex items-center gap-6 text-xs">
+              <div className="flex items-center gap-6 text-xs font-mono">
                 <div>
-                  <span className="text-slate-500 font-medium">Syllabus Progress</span>
-                  <p className="font-bold text-indigo-600">{f.completion}</p>
+                  <span className="text-muted-foreground font-medium">Syllabus Progress</span>
+                  <p className="font-bold text-indigo-600 dark:text-indigo-400">{f.completion}</p>
                 </div>
                 <div>
-                  <span className="text-slate-500 font-medium">Student Rating</span>
-                  <p className="font-bold text-emerald-600">{f.rating}</p>
+                  <span className="text-muted-foreground font-medium">Student Rating</span>
+                  <p className="font-bold text-emerald-600 dark:text-emerald-400">{f.rating}</p>
                 </div>
               </div>
             </div>

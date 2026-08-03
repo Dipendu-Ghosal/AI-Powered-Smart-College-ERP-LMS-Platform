@@ -43,15 +43,15 @@ export default function EventsClubsPage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-purple-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-purple-950/80 via-indigo-950/70 to-slate-950/90 border border-purple-500/30 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Badge variant="purple" size="sm">
+            <Badge variant="purple" size="sm" dot>
               Campus Life & Innovation
             </Badge>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading">
             Hackathons, Workshops & Student Clubs
           </h1>
           <p className="text-xs text-slate-300">
@@ -65,45 +65,49 @@ export default function EventsClubsPage() {
         {EVENTS.map((ev) => {
           const isReg = registeredEvents.includes(ev.id);
           return (
-            <Card key={ev.id} className="overflow-hidden hover:border-purple-500/50 transition-all group">
-              <div className="h-44 overflow-hidden relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={ev.image}
-                  alt={ev.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-3 right-3">
-                  <Badge variant="purple" size="sm">{ev.category}</Badge>
+            <Card key={ev.id} className="overflow-hidden hover:border-purple-500/50 transition-all group flex flex-col justify-between">
+              <div>
+                <div className="h-48 overflow-hidden relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={ev.image}
+                    alt={ev.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 right-3">
+                    <Badge variant="purple" size="sm" dot>{ev.category}</Badge>
+                  </div>
+                </div>
+
+                <div className="p-6 space-y-4">
+                  <div className="space-y-1.5">
+                    <h3 className="text-lg font-bold text-foreground font-heading group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      {ev.title}
+                    </h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{ev.description}</p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground font-mono">
+                    <span className="flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-indigo-500" />
+                      {ev.date}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 text-purple-500" />
+                      {ev.venue}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="p-6 space-y-4">
-                <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-purple-300 transition-colors">
-                    {ev.title}
-                  </h3>
-                  <p className="text-xs text-muted-foreground">{ev.description}</p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-indigo-400" />
-                    {ev.date}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-purple-400" />
-                    {ev.venue}
-                  </span>
-                </div>
-
-                <div className="pt-2 flex items-center justify-between border-t border-border/50">
-                  <span className="text-xs font-bold text-emerald-400">{ev.prize}</span>
+              <div className="p-6 pt-0">
+                <div className="pt-4 flex items-center justify-between border-t border-border/60">
+                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono">{ev.prize}</span>
                   <Button
                     variant={isReg ? "secondary" : "gradient"}
                     size="sm"
                     onClick={() => setRegisteredEvents((p) => [...p, ev.id])}
-                    leftIcon={isReg ? <CheckCircle2 className="h-4 w-4 text-emerald-400" /> : undefined}
+                    leftIcon={isReg ? <CheckCircle2 className="h-4 w-4 text-emerald-500" /> : undefined}
                   >
                     {isReg ? "Registered (Ticket Issued)" : "Register Now"}
                   </Button>

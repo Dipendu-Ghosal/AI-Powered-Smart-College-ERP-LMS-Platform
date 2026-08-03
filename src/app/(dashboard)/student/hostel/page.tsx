@@ -28,15 +28,15 @@ export default function HostelPage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-amber-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-amber-950/80 via-orange-950/70 to-slate-950/90 border border-amber-500/30 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Badge variant="purple" size="sm">
+            <Badge variant="purple" size="sm" dot>
               Campus Residence
             </Badge>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading">
             Hostel & Campus Living Portal
           </h1>
           <p className="text-xs text-slate-300">
@@ -45,7 +45,7 @@ export default function HostelPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Badge variant="success" size="lg">
+          <Badge variant="success" size="lg" dot>
             <Building className="h-4 w-4 mr-1.5" />
             Allocated: Block A • Room 304-B
           </Badge>
@@ -55,21 +55,21 @@ export default function HostelPage() {
       {/* 2. Room Overview Card */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-5">
-          <span className="text-xs text-muted-foreground uppercase font-bold">Room & Bed</span>
-          <h3 className="text-xl font-bold text-foreground mt-1">Room 304-B (Bed 2)</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">Block A (Boys Hostel)</p>
+          <span className="text-xs text-muted-foreground uppercase font-bold font-mono">Room & Bed</span>
+          <h3 className="text-xl font-bold text-foreground mt-1 font-heading">Room 304-B (Bed 2)</h3>
+          <p className="text-xs text-muted-foreground mt-0.5 font-mono">Block A (Boys Hostel)</p>
         </Card>
 
         <Card className="p-5">
-          <span className="text-xs text-muted-foreground uppercase font-bold">Hostel Warden</span>
-          <h3 className="text-xl font-bold text-foreground mt-1">Dr. M. K. Sharma</h3>
-          <p className="text-xs text-indigo-400 mt-0.5">+91 98765 00112</p>
+          <span className="text-xs text-muted-foreground uppercase font-bold font-mono">Hostel Warden</span>
+          <h3 className="text-xl font-bold text-foreground mt-1 font-heading">Dr. M. K. Sharma</h3>
+          <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-0.5 font-mono">+91 98765 00112</p>
         </Card>
 
         <Card className="p-5">
-          <span className="text-xs text-muted-foreground uppercase font-bold">Digital Gate Pass Status</span>
-          <h3 className="text-xl font-bold text-emerald-400 mt-1">Authorized Active</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">In-time: 09:30 PM Daily</p>
+          <span className="text-xs text-muted-foreground uppercase font-bold font-mono">Digital Gate Pass Status</span>
+          <h3 className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 font-heading">Authorized Active</h3>
+          <p className="text-xs text-muted-foreground mt-0.5 font-mono">In-time: 09:30 PM Daily</p>
         </Card>
       </div>
 
@@ -84,31 +84,31 @@ export default function HostelPage() {
       />
 
       {activeTab === "menu" ? (
-        <Card className="p-6 space-y-4 bg-white border border-slate-200 shadow-sm">
-          <h3 className="text-base font-bold text-slate-900">Nutritious Daily Mess Schedule</h3>
+        <Card className="p-6 space-y-4">
+          <h3 className="text-base font-bold text-foreground font-heading">Nutritious Daily Mess Schedule</h3>
           <div className="space-y-3">
             {MESS_MENU.map((m, idx) => (
-              <div key={idx} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div key={idx} className="p-4 rounded-2xl bg-secondary/40 border border-border/80 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-indigo-600">{m.day}</span>
-                  <Badge variant="default" size="sm">FSSAI Certified</Badge>
+                  <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400 font-heading">{m.day}</span>
+                  <Badge variant="default" size="sm" dot>FSSAI Certified</Badge>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs pt-1">
                   <div>
-                    <span className="text-slate-500 block font-semibold">Breakfast (7:30 - 9:00 AM)</span>
-                    <span className="text-slate-900 mt-0.5 block font-medium">{m.breakfast}</span>
+                    <span className="text-muted-foreground block font-semibold">Breakfast (7:30 - 9:00 AM)</span>
+                    <span className="text-foreground mt-0.5 block font-medium">{m.breakfast}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block font-semibold">Lunch (12:30 - 2:00 PM)</span>
-                    <span className="text-slate-900 mt-0.5 block font-medium">{m.lunch}</span>
+                    <span className="text-muted-foreground block font-semibold">Lunch (12:30 - 2:00 PM)</span>
+                    <span className="text-foreground mt-0.5 block font-medium">{m.lunch}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block font-semibold">Snacks (5:00 - 6:00 PM)</span>
-                    <span className="text-slate-900 mt-0.5 block font-medium">{m.snacks}</span>
+                    <span className="text-muted-foreground block font-semibold">Snacks (5:00 - 6:00 PM)</span>
+                    <span className="text-foreground mt-0.5 block font-medium">{m.snacks}</span>
                   </div>
                   <div>
-                    <span className="text-slate-500 block font-semibold">Dinner (8:00 - 9:30 PM)</span>
-                    <span className="text-slate-900 mt-0.5 block font-medium">{m.dinner}</span>
+                    <span className="text-muted-foreground block font-semibold">Dinner (8:00 - 9:30 PM)</span>
+                    <span className="text-foreground mt-0.5 block font-medium">{m.dinner}</span>
                   </div>
                 </div>
               </div>
@@ -116,9 +116,9 @@ export default function HostelPage() {
           </div>
         </Card>
       ) : (
-        <Card className="p-6 space-y-4 bg-white border border-slate-200 shadow-sm">
-          <h3 className="text-base font-bold text-slate-900">Digital Campus Outpass Request</h3>
-          <p className="text-xs text-slate-500">
+        <Card className="p-6 space-y-4">
+          <h3 className="text-base font-bold text-foreground font-heading">Digital Campus Outpass Request</h3>
+          <p className="text-xs text-muted-foreground">
             Outpass automatically notifies parents via SMS/WhatsApp for verification before hostel security gate clearance.
           </p>
 
@@ -129,31 +129,31 @@ export default function HostelPage() {
             }}
             className="space-y-4 max-w-lg"
           >
-            <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-700">Reason for Leaving Campus:</label>
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-foreground">Reason for Leaving Campus:</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Hackathon travel to IIT Kharagpur / Weekend home visit"
-                className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none placeholder:text-slate-400"
+                className="w-full p-3 rounded-2xl bg-secondary/60 border border-border text-xs text-foreground focus:border-indigo-500 focus:outline-none placeholder:text-muted-foreground"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Exit Time:</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-foreground">Exit Time:</label>
                 <input
                   type="datetime-local"
                   required
-                  className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="w-full p-3 rounded-2xl bg-secondary/60 border border-border text-xs text-foreground focus:border-indigo-500 focus:outline-none"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700">Expected Return:</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-foreground">Expected Return:</label>
                 <input
                   type="datetime-local"
                   required
-                  className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none"
+                  className="w-full p-3 rounded-2xl bg-secondary/60 border border-border text-xs text-foreground focus:border-indigo-500 focus:outline-none"
                 />
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-type Theme = "light";
+type Theme = "light" | "dark";
 
 interface ThemeContextType {
   theme: Theme;
@@ -13,24 +13,49 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem("smart-theme", "light");
-    document.documentElement.classList.remove("dark");
+    const saved = localStorage.getItem("smart-theme") as Theme | null;
+    if (saved === "dark" || saved === "light") {
+      setThemeState(saved);
+      if (saved === "dark") {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setThemeState("dark");
+      document.documentElement.classList.add("dark");
+    }
+    setMounted(true);
   }, []);
 
   const toggleTheme = () => {
-    // Pure light mode
+    const next = theme === "light" ? "dark" : "light";
+    setThemeState(next);
+    localStorage.setItem("smart-theme", next);
+    if (next === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
   };
 
-  const setTheme = () => {
-    // Pure light mode
+  const setTheme = (t: Theme) => {
+    setThemeState(t);
+    localStorage.setItem("smart-theme", t);
+    if (t === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
   };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
         {children}
       </div>
     </ThemeContext.Provider>

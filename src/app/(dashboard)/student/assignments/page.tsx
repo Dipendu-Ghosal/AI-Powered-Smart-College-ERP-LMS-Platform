@@ -35,15 +35,15 @@ export default function AssignmentsPage() {
 
   return (
     <div className="space-y-6 animate-fade-in pb-12">
-      {/* 1. Header */}
-      <div className="p-6 rounded-3xl glass-panel border border-amber-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
+      {/* 1. Header Hero */}
+      <div className="relative overflow-hidden rounded-3xl p-6 lg:p-8 bg-gradient-to-r from-amber-950/80 via-orange-950/70 to-slate-950/90 border border-amber-500/30 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Badge variant="warning" size="sm">
+            <Badge variant="warning" size="sm" dot>
               1 Assignment Due Soon
             </Badge>
           </div>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl lg:text-3xl font-extrabold text-white font-heading">
             Assignment Hub & AI Plagiarism Guard
           </h1>
           <p className="text-xs text-slate-300">
@@ -74,14 +74,14 @@ export default function AssignmentsPage() {
       {/* 3. Tab Content */}
       {activeTab === "pending" ? (
         <Card className="p-6 space-y-4">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-border/50">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-border/60">
             <div>
-              <span className="text-xs font-bold text-amber-400">CS701 • Deep Learning</span>
-              <h3 className="text-lg font-bold text-foreground">
+              <span className="text-xs font-bold text-amber-600 dark:text-amber-400 font-mono">CS701 • Deep Learning</span>
+              <h3 className="text-lg font-bold text-foreground font-heading">
                 Assignment 2: Implement Transformer Self-Attention from Scratch
               </h3>
               <p className="text-xs text-muted-foreground mt-1">
-                Due: <strong>In 4 Days (Friday 11:59 PM)</strong> • Total Marks: 100
+                Due: <strong className="text-foreground">In 4 Days (Friday 11:59 PM)</strong> • Total Marks: 100
               </p>
             </div>
 
@@ -96,66 +96,66 @@ export default function AssignmentsPage() {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider font-mono">
               Evaluation Rubrics
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs font-bold text-indigo-600">30 Marks</span>
-                <p className="text-xs font-semibold text-slate-900 mt-1">Tensor Scaling</p>
-                <p className="text-[11px] text-slate-500">Scaled dot product $\sqrt{`{`}d_k{`}`}$ and softmax</p>
+              <div className="p-4 rounded-2xl bg-secondary/40 border border-border/80">
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">30 Marks</span>
+                <p className="text-xs font-semibold text-foreground mt-1 font-heading">Tensor Scaling</p>
+                <p className="text-[11px] text-muted-foreground">Scaled dot product $\sqrt{`{`}d_k{`}`}$ and softmax</p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs font-bold text-indigo-600">30 Marks</span>
-                <p className="text-xs font-semibold text-slate-900 mt-1">Multi-Head Split</p>
-                <p className="text-[11px] text-slate-500">Clean linear projections & tensor transposes</p>
+              <div className="p-4 rounded-2xl bg-secondary/40 border border-border/80">
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">30 Marks</span>
+                <p className="text-xs font-semibold text-foreground mt-1 font-heading">Multi-Head Split</p>
+                <p className="text-[11px] text-muted-foreground">Clean linear projections & tensor transposes</p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs font-bold text-indigo-600">20 Marks</span>
-                <p className="text-xs font-semibold text-slate-900 mt-1">Unit Tests</p>
-                <p className="text-[11px] text-slate-500">Passes dynamic batch size sanity checks</p>
+              <div className="p-4 rounded-2xl bg-secondary/40 border border-border/80">
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">20 Marks</span>
+                <p className="text-xs font-semibold text-foreground mt-1 font-heading">Unit Tests</p>
+                <p className="text-[11px] text-muted-foreground">Passes dynamic batch size sanity checks</p>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <span className="text-xs font-bold text-indigo-600">20 Marks</span>
-                <p className="text-xs font-semibold text-slate-900 mt-1">PEP-8 Typing</p>
-                <p className="text-[11px] text-slate-500">Docstrings, typing and clean structure</p>
+              <div className="p-4 rounded-2xl bg-secondary/40 border border-border/80">
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">20 Marks</span>
+                <p className="text-xs font-semibold text-foreground mt-1 font-heading">PEP-8 Typing</p>
+                <p className="text-[11px] text-muted-foreground">Docstrings, typing and clean structure</p>
               </div>
             </div>
           </div>
         </Card>
       ) : (
-        <Card className="p-6 space-y-4 bg-white border border-slate-200 shadow-sm">
-          <div className="flex items-start justify-between pb-4 border-b border-slate-100">
+        <Card className="p-6 space-y-4">
+          <div className="flex items-start justify-between pb-4 border-b border-border/60">
             <div>
-              <span className="text-xs font-bold text-indigo-600">CS701 • Deep Learning</span>
-              <h3 className="text-lg font-bold text-slate-900">
+              <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">CS701 • Deep Learning</span>
+              <h3 className="text-lg font-bold text-foreground font-heading">
                 Assignment 1: Multilayer Perceptron & Backprop Derivation
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted-foreground">
                 Evaluated by Dr. Radhika Sen • Submitted on time
               </p>
             </div>
 
             <div className="text-right">
-              <div className="text-2xl font-extrabold text-emerald-600">95 / 100</div>
-              <Badge variant="success" size="sm">Grade: Outstanding</Badge>
+              <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">95 / 100</div>
+              <Badge variant="success" size="sm" dot>Grade: Outstanding</Badge>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
               Faculty Feedback:
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-xs text-foreground/90 leading-relaxed font-normal">
               &ldquo;Exceptional code vectorization! The mathematical chain rule step comments are clear and the unit test suite covers all edge cases.&rdquo;
             </p>
-            <div className="pt-2 flex items-center gap-4 text-xs text-slate-500">
-              <span>AI Similarity Index: <strong className="text-emerald-700">1.8% (Clean)</strong></span>
-              <span>Execution Time: <strong className="text-slate-900">12ms</strong></span>
+            <div className="pt-2 flex items-center gap-4 text-xs text-muted-foreground font-mono">
+              <span>AI Similarity Index: <strong className="text-emerald-600 dark:text-emerald-400 font-bold">1.8% (Clean)</strong></span>
+              <span>Execution Time: <strong className="text-foreground font-bold">12ms</strong></span>
             </div>
           </div>
         </Card>
@@ -170,7 +170,7 @@ export default function AssignmentsPage() {
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-700">
+            <label className="text-xs font-bold text-foreground">
               Paste Code / Solution Content:
             </label>
             <textarea
@@ -178,14 +178,14 @@ export default function AssignmentsPage() {
               value={submissionCode}
               onChange={(e) => setSubmissionCode(e.target.value)}
               placeholder="import torch\nimport torch.nn as nn\n\nclass MultiHeadAttention(nn.Module):..."
-              className="w-full p-3 font-mono text-xs rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:border-indigo-500 focus:outline-none placeholder:text-slate-400"
+              className="w-full p-3 font-mono text-xs rounded-2xl bg-secondary/60 border border-border text-foreground focus:border-indigo-500 focus:outline-none placeholder:text-muted-foreground"
             />
           </div>
 
-          <div className="p-4 rounded-xl border border-dashed border-slate-300 hover:border-indigo-500 text-center cursor-pointer transition-colors bg-slate-50">
-            <Upload className="h-6 w-6 text-indigo-400 mx-auto mb-1" />
-            <p className="text-xs font-semibold text-slate-300">Or drag & drop your .py / .ipynb file here</p>
-            <span className="text-[10px] text-muted-foreground">Max 25MB</span>
+          <div className="p-4 rounded-2xl border border-dashed border-border hover:border-indigo-500 text-center cursor-pointer transition-colors bg-secondary/30">
+            <Upload className="h-6 w-6 text-indigo-500 mx-auto mb-1" />
+            <p className="text-xs font-semibold text-foreground">Or drag & drop your .py / .ipynb file here</p>
+            <span className="text-[10px] text-muted-foreground font-mono">Max 25MB</span>
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-2">
