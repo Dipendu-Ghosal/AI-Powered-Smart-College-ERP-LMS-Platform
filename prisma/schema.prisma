@@ -1,0 +1,515 @@
+// Prisma Schema for AI-Powered Smart College ERP + LMS Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ----------------------------------------------------
+// 1. User & Authentication
+// ----------------------------------------------------
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String
+  passwordHash  String    @default("demo123")
+  role          String    @default("STUDENT") // STUDENT, FACULTY, HOD, ADMIN, PLACEMENT_OFFICER, LIBRARIAN
+  avatar        String?
+  phone         String?
+  rollNumber    String?   @unique
+  employeeId    String?   @unique
+  departmentId  String?
+  department    Department? @relation(fields: [departmentId], references: [id])
+  semester      Int?      @default(1)
+  batch         String?   @default("2023-2027")
+  cgpa          Float?    @default(8.65)
+  credits       Int?      @default(112)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relationships
+  attendanceRecords    AttendanceRecord[]
+  assignmentsSubmissions AssignmentSubmission[]
+  quizAttempts         QuizAttempt[]
+  bookIssues           BookIssue[]
+  jobApplications      JobApplication[]
+  feePayments          FeePayment[]
+  hostelComplaints     HostelComplaint[]
+  hostelLeaves         HostelLeave[]
+  eventRegistrations   EventRegistration[]
+  clubMemberships      ClubMembership[]
+  complaints           ComplaintTicket[]
+  aiSessions           AIChatSession[]
+  notifications        Notification[]
+  createdAssignments   Assignment[]        @relation("FacultyAssignments")
+  createdQuizzes       Quiz[]              @relation("FacultyQuizzes")
+  createdNotices       CampusNotice[]      @relation("FacultyNotices")
+  semesterResults      SemesterResult[]
+}
+
+// ----------------------------------------------------
+// 2. Academic Structure
+// ----------------------------------------------------
+model Department {
+  id          String    @id @default(cuid())
+  code        String    @unique // CSE, ECE, MECH, etc.
+  name        String
+  hodName     String?
+  description String?
+  users       User[]
+  courses     Course[]
+  subjects    Subject[]
+  notices     CampusNotice[]
+  createdAt   DateTime  @default(now())
+}
+
+model Course {
+  id            String      @id @default(cuid())
+  name          String      // B.Tech Computer Science & Engineering
+  code          String      @unique // BTECH-CSE
+  durationYears Int         @default(4)
+  totalSemesters Int        @default(8)
+  departmentId  String
+  department    Department  @relation(fields: [departmentId], references: [id])
+  subjects      Subject[]
+}
+
+model Subject {
+  id            String      @id @default(cuid())
+  code          String      @unique // CS701
+  name          String      // Advanced Cloud Computing & AI
+  credits       Int         @default(4)
+  semester      Int         @default(7)
+  departmentId  String
+  department    Department  @relation(fields: [departmentId], references: [id])
+  courseId      String?
+  course        Course?     @relation(fields: [courseId], references: [id])
+  facultyName   String?
+  syllabusUrl   String?
+  units         LmsUnit[]
+  attendance    AttendanceRecord[]
+  assignments   Assignment[]
+  quizzes       Quiz[]
+  timetable     TimetableSlot[]
+  subjectGrades SubjectGrade[]
+}
+
+// ----------------------------------------------------
+// 3. LMS Hierarchy: Unit -> Topic -> Resources
+// ----------------------------------------------------
+model LmsUnit {
+  id          String     @id @default(cuid())
+  unitNumber  Int        // Unit 1, Unit 2, etc.
+  title       String     // Neural Networks & Deep Learning
+  subjectId   String
+  subject     Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topics      LmsTopic[]
+}
+
+model LmsTopic {
+  id          String        @id @default(cuid())
+  title       String        // Backpropagation & Gradient Descent
+  order       Int           @default(1)
+  unitId      String
+  unit        LmsUnit       @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  resources   LmsResource[]
+}
+
+model LmsResource {
+  id          String    @id @default(cuid())
+  title       String
+  type        String    // NOTES, PDF, PPT, VIDEO, PYQ, MCQ, MINDMAP, FLASHCARD, SUMMARY
+  url         String?
+  content     String?   // Markdown/Text for notes, flashcards, summaries
+  durationMin Int?      @default(15) // For videos
+  viewsCount  Int       @default(0)
+  topicId     String
+  topic       LmsTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+}
+
+// ----------------------------------------------------
+// 4. Attendance Management
+// ----------------------------------------------------
+model AttendanceRecord {
+  id          String    @id @default(cuid())
+  studentId   String
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId   String
+  subject     Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  date        DateTime  @default(now())
+  status      String    // PRESENT, ABSENT, LATE, EXCUSED
+  markedBy    String?   // Faculty Name
+}
+
+// ----------------------------------------------------
+// 5. Assignments & Plagiarism
+// ----------------------------------------------------
+model Assignment {
+  id            String                 @id @default(cuid())
+  title         String
+  description   String
+  subjectId     String
+  subject       Subject                @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdById   String
+  createdBy     User                   @relation("FacultyAssignments", fields: [createdById], references: [id])
+  dueDate       DateTime
+  totalMarks    Int                    @default(100)
+  rubrics       String?                // JSON string of evaluation criteria
+  submissions   AssignmentSubmission[]
+  createdAt     DateTime               @default(now())
+}
+
+model AssignmentSubmission {
+  id              String      @id @default(cuid())
+  assignmentId    String
+  assignment      Assignment  @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId       String
+  student         User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  fileUrl         String?
+  codeContent     String?
+  submittedAt     DateTime    @default(now())
+  status          String      @default("SUBMITTED") // SUBMITTED, EVALUATED, LATE
+  marksObtained   Float?
+  feedback        String?
+  aiPlagiarismScore Float?    @default(4.2) // e.g. 4.2% similarity
+}
+
+// ----------------------------------------------------
+// 6. Quizzes & Examination
+// ----------------------------------------------------
+model Quiz {
+  id              String         @id @default(cuid())
+  title           String
+  description     String?
+  subjectId       String
+  subject         Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdById     String
+  createdBy       User           @relation("FacultyQuizzes", fields: [createdById], references: [id])
+  durationMinutes Int            @default(30)
+  totalMarks      Int            @default(50)
+  negativeMarking Float          @default(0.25)
+  isLive          Boolean        @default(true)
+  questions       QuizQuestion[]
+  attempts        QuizAttempt[]
+  createdAt       DateTime       @default(now())
+}
+
+model QuizQuestion {
+  id            String    @id @default(cuid())
+  quizId        String
+  quiz          Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  questionText  String
+  type          String    @default("MCQ") // MCQ, CODING, SUBJECTIVE
+  options       String?   // JSON Array string: ["Option A", "Option B", ...]
+  correctAnswer String
+  explanation   String?
+  marks         Float     @default(1.0)
+}
+
+model QuizAttempt {
+  id            String    @id @default(cuid())
+  quizId        String
+  quiz          Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  studentId     String
+  student       User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  score         Float
+  totalScore    Float
+  percentage    Float
+  answersJson   String?
+  completedAt   DateTime  @default(now())
+}
+
+// ----------------------------------------------------
+// 7. Timetable & Schedule
+// ----------------------------------------------------
+model TimetableSlot {
+  id          String    @id @default(cuid())
+  dayOfWeek   String    // Monday, Tuesday, Wednesday, etc.
+  startTime   String    // 09:30 AM
+  endTime     String    // 10:30 AM
+  subjectId   String
+  subject     Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  classroom   String    // Lab-3 / Room-402
+  facultyName String
+  batch       String?   @default("CSE-A")
+}
+
+// ----------------------------------------------------
+// 8. Results & CGPA
+// ----------------------------------------------------
+model SemesterResult {
+  id            String         @id @default(cuid())
+  studentId     String
+  student       User           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  semester      Int
+  sgpa          Float
+  cgpa          Float
+  totalCredits  Int            @default(24)
+  status        String         @default("PASSED")
+  grades        SubjectGrade[]
+  publishedAt   DateTime       @default(now())
+}
+
+model SubjectGrade {
+  id               String          @id @default(cuid())
+  semesterResultId String
+  semesterResult   SemesterResult  @relation(fields: [semesterResultId], references: [id], onDelete: Cascade)
+  subjectId        String
+  subject          Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  internalMarks    Float           @default(28.0)
+  endSemMarks      Float           @default(64.0)
+  totalMarks       Float           @default(92.0)
+  grade            String          @default("A+")
+  gradePoint       Float           @default(9.0)
+}
+
+// ----------------------------------------------------
+// 9. Digital Library & Circulation
+// ----------------------------------------------------
+model DigitalBook {
+  id          String      @id @default(cuid())
+  isbn        String      @unique
+  title       String
+  author      String
+  category    String      // Computer Science, AI, Mathematics, Electronics
+  coverImage  String?
+  pdfUrl      String?
+  copiesTotal Int         @default(10)
+  copiesAvailable Int     @default(8)
+  locationRack String?    @default("Rack-B4")
+  qrCode      String?
+  issues      BookIssue[]
+  createdAt   DateTime    @default(now())
+}
+
+model BookIssue {
+  id          String       @id @default(cuid())
+  bookId      String
+  book        DigitalBook  @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  issuedDate  DateTime     @default(now())
+  dueDate     DateTime
+  returnDate  DateTime?
+  fineAmount  Float        @default(0.0)
+  status      String       @default("ISSUED") // ISSUED, RETURNED, OVERDUE
+}
+
+// ----------------------------------------------------
+// 10. Placement Portal
+// ----------------------------------------------------
+model PlacementCompany {
+  id          String           @id @default(cuid())
+  name        String           // Google, Microsoft, Amazon, Infosys, TCS
+  logo        String?
+  website     String?
+  tier        String           @default("Tier-1") // Dream, Super Dream, Tier-1, Mass
+  postings    JobPosting[]
+}
+
+model JobPosting {
+  id              String            @id @default(cuid())
+  companyId       String
+  company         PlacementCompany  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  roleTitle       String            // SDE-1, Cloud Engineer, AI Specialist
+  packageLPA      Float             // 18.5 LPA
+  minCgpa         Float             @default(7.5)
+  eligibleDepts   String            // JSON: ["CSE", "IT", "AI_DS"]
+  deadline        DateTime
+  location        String            // Bangalore / Remote
+  description     String
+  applications    JobApplication[]
+  createdAt       DateTime          @default(now())
+}
+
+model JobApplication {
+  id              String      @id @default(cuid())
+  jobPostingId    String
+  jobPosting      JobPosting  @relation(fields: [jobPostingId], references: [id], onDelete: Cascade)
+  studentId       String
+  student         User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  resumeUrl       String?
+  aiResumeScore   Float?      @default(92.0)
+  status          String      @default("APPLIED") // APPLIED, SHORTLISTED, INTERVIEW_ROUND_1, OFFERED, REJECTED
+  appliedAt       DateTime    @default(now())
+}
+
+// ----------------------------------------------------
+// 11. Fees & Finance
+// ----------------------------------------------------
+model FeePayment {
+  id            String    @id @default(cuid())
+  studentId     String
+  student       User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  semester      Int
+  feeType       String    // Tuition Fee, Hostel Fee, Exam Fee, Library Fine
+  amount        Float
+  dueDate       DateTime
+  paidDate      DateTime?
+  receiptNumber String?   @unique
+  paymentMode   String?   // UPI, NetBanking, Card, Cash
+  status        String    @default("PENDING") // PAID, PENDING, OVERDUE
+  createdAt     DateTime  @default(now())
+}
+
+// ----------------------------------------------------
+// 12. Hostel & Living
+// ----------------------------------------------------
+model HostelRoom {
+  id            String    @id @default(cuid())
+  block         String    // Block A, Block B
+  roomNumber    String    // 304-B
+  capacity      Int       @default(2)
+  occupiedCount Int       @default(2)
+  floor         Int       @default(3)
+}
+
+model HostelComplaint {
+  id          String    @id @default(cuid())
+  studentId   String
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  roomNumber  String
+  type        String    // Plumbing, Electrical, Wi-Fi, Cleaning
+  description String
+  status      String    @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED
+  createdAt   DateTime  @default(now())
+}
+
+model HostelLeave {
+  id          String    @id @default(cuid())
+  studentId   String
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  reason      String
+  fromDate    DateTime
+  toDate      DateTime
+  destination String
+  parentPhone String
+  status      String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt   DateTime  @default(now())
+}
+
+// ----------------------------------------------------
+// 13. Events & Clubs
+// ----------------------------------------------------
+model CampusEvent {
+  id            String               @id @default(cuid())
+  title         String               // Smart India Hackathon 2026
+  category      String               // Hackathon, Tech Talk, Fest, Workshop
+  bannerImage   String?
+  eventDate     DateTime
+  venue         String               // Main Auditorium
+  organizer     String               // ACM Student Chapter
+  description   String
+  registrations EventRegistration[]
+  createdAt     DateTime             @default(now())
+}
+
+model EventRegistration {
+  id          String       @id @default(cuid())
+  eventId     String
+  event       CampusEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  ticketId    String       @unique
+  attended    Boolean      @default(false)
+  certificateUrl String?
+  registeredAt DateTime    @default(now())
+}
+
+model CampusClub {
+  id          String            @id @default(cuid())
+  name        String            // Google Developer Groups on Campus (GDG)
+  category    String            // Technical, Robotics, Cultural, Sports
+  logo        String?
+  leadName    String
+  membersCount Int              @default(140)
+  description String
+  memberships ClubMembership[]
+}
+
+model ClubMembership {
+  id          String      @id @default(cuid())
+  clubId      String
+  club        CampusClub  @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  studentId   String
+  student     User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  role        String      @default("MEMBER") // LEAD, CORE_TEAM, MEMBER
+  joinedAt    DateTime    @default(now())
+}
+
+// ----------------------------------------------------
+// 14. Grievance / Complaint System
+// ----------------------------------------------------
+model ComplaintTicket {
+  id          String    @id @default(cuid())
+  ticketNumber String   @unique // GRV-2026-089
+  studentId   String
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  category    String    // ACADEMIC, HOSTEL, INFRASTRUCTURE, IT_SUPPORT
+  title       String
+  description String
+  priority    String    @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  status      String    @default("OPEN")   // OPEN, IN_PROGRESS, RESOLVED
+  assignedTo  String?
+  resolutionNotes String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// ----------------------------------------------------
+// 15. AI Academic Sessions (Gemini)
+// ----------------------------------------------------
+model AIChatSession {
+  id          String          @id @default(cuid())
+  studentId   String
+  student     User            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  agentType   String          // TUTOR, CODER, MATH, NOTE_GEN, QUIZ_GEN, FLASHCARD, STUDY_PLANNER, RESUME, INTERVIEW, CAREER, RESEARCH, LAB, EXAM_PREDICTOR
+  title       String
+  messages    AIChatMessage[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model AIChatMessage {
+  id          String         @id @default(cuid())
+  sessionId   String
+  session     AIChatSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  role        String         // user, assistant, system
+  content     String
+  metadata    String?        // Code blocks, quiz JSON, latex formulas
+  createdAt   DateTime       @default(now())
+}
+
+// ----------------------------------------------------
+// 16. Notices & Notifications
+// ----------------------------------------------------
+model CampusNotice {
+  id           String      @id @default(cuid())
+  title        String
+  content      String
+  category     String      // EXAM, ADMISSION, PLACEMENT, GENERAL, HOLIDAY
+  targetRole   String      @default("ALL") // ALL, STUDENT, FACULTY, HOD
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  createdById  String?
+  createdBy    User?       @relation("FacultyNotices", fields: [createdById], references: [id])
+  priority     String      @default("NORMAL") // URGENT, HIGH, NORMAL
+  createdAt    DateTime    @default(now())
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  message     String
+  type        String    @default("INFO") // INFO, WARNING, SUCCESS, ASSIGNMENT, EXAM
+  link        String?
+  isRead      Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
