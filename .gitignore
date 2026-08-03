@@ -50,3 +50,10 @@ Thumbs.db
 *.swo
 .agents/
 .system_generated/
+
+# Documents & college reports (Local only)
+/Document/
+/document/
+*.docx
+*.xlsx
+
