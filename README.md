@@ -1,6 +1,8 @@
-# 🎓 AI-Powered Smart College ERP + Learning Management System (LMS)
+# 🎓 AI-Powered Smart College ERP + Learning Management System (LMS)
 
 A modern, full-stack Next.js & TypeScript campus management and AI-integrated learning platform designed for higher education institutions.
+
+🌐 **Live Demo**: [https://ai-powered-smart-college-erp-lms-pl.vercel.app/](https://ai-powered-smart-college-erp-lms-pl.vercel.app/)
 
 ---
 
