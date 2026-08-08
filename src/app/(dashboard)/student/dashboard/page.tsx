@@ -82,7 +82,7 @@ export default function StudentDashboardPage() {
               </Badge>
             </div>
             <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white font-heading">
-              Welcome back, {user.name} 👋
+              Welcome back, {user?.name} 👋
             </h1>
             <p className="text-sm text-slate-300 max-w-2xl font-normal leading-relaxed">
               You have <span className="text-indigo-300 font-bold">2 classes today</span>, 1 assignment due in 4 days, and your overall attendance is in the top 10% bracket (88.4%).

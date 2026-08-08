@@ -1,11 +1,12 @@
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
 async function main() {
   console.log("🌱 Starting realistic seed for Smart College ERP + LMS...");
 
-  // Clean existing data
+  // Clean existing data (including NextAuth tables)
   await prisma.aIChatMessage.deleteMany();
   await prisma.aIChatSession.deleteMany();
   await prisma.complaintTicket.deleteMany();
@@ -38,8 +39,14 @@ async function main() {
   await prisma.course.deleteMany();
   await prisma.campusNotice.deleteMany();
   await prisma.notification.deleteMany();
+  await prisma.account.deleteMany();
+  await prisma.session.deleteMany();
+  await prisma.verificationToken.deleteMany();
   await prisma.user.deleteMany();
   await prisma.department.deleteMany();
+
+  // Hash password for all demo users
+  const passwordHash = await bcrypt.hash("demo123", 12);
 
   // 1. Departments
   const cseDept = await prisma.department.create({
@@ -86,7 +93,8 @@ async function main() {
       email: "student@gmit.edu.in",
       name: "Aarav Sharma",
       role: "STUDENT",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      passwordHash,
+      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
       phone: "+91 98765 43210",
       rollNumber: "GMIT/2023/CSE/042",
       departmentId: cseDept.id,
@@ -102,7 +110,8 @@ async function main() {
       email: "faculty@gmit.edu.in",
       name: "Dr. Radhika Sen",
       role: "FACULTY",
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      passwordHash,
+      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
       phone: "+91 98765 11223",
       employeeId: "FAC-CSE-108",
       departmentId: cseDept.id,
@@ -114,7 +123,8 @@ async function main() {
       email: "hod@gmit.edu.in",
       name: "Dr. Amitav Roy",
       role: "HOD",
-      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80",
+      passwordHash,
+      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80",
       phone: "+91 98765 33445",
       employeeId: "HOD-CSE-001",
       departmentId: cseDept.id,
@@ -126,7 +136,8 @@ async function main() {
       email: "admin@gmit.edu.in",
       name: "Principal S. K. Mukherjee",
       role: "ADMIN",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      passwordHash,
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
       phone: "+91 98765 55667",
       employeeId: "ADM-MAIN-001",
     },
@@ -137,7 +148,8 @@ async function main() {
       email: "placement@gmit.edu.in",
       name: "Prof. Priya Verma",
       role: "PLACEMENT_OFFICER",
-      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+      passwordHash,
+      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
       phone: "+91 98765 77889",
       employeeId: "TPO-CELL-022",
     },
@@ -148,7 +160,8 @@ async function main() {
       email: "librarian@gmit.edu.in",
       name: "M. K. Nandi",
       role: "LIBRARIAN",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      passwordHash,
+      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
       phone: "+91 98765 99001",
       employeeId: "LIB-CENTRAL-007",
     },
@@ -308,22 +321,18 @@ async function main() {
     await prisma.timetableSlot.create({ data: slot });
   }
 
-  // 7. Attendance Records (High Attendance for Demo Student: 88%)
+  // 7. Attendance Records (High Attendance for Demo Student: 90%)
   const subjects = [subAi, subCloud, subCyber, subCompiler];
-  for (const sub of subjects) {
-    for (let i = 1; i <= 20; i++) {
-      const isAbsent = i === 4 || i === 12; // 2 absents out of 20 = 90%
-      await prisma.attendanceRecord.create({
-        data: {
-          studentId: studentUser.id,
-          subjectId: sub.id,
-          date: new Date(Date.now() - (20 - i) * 24 * 60 * 60 * 1000),
-          status: isAbsent ? "ABSENT" : "PRESENT",
-          markedBy: sub.facultyName,
-        },
-      });
-    }
-  }
+  const attendanceData = subjects.flatMap((sub) =>
+    Array.from({ length: 20 }, (_, i) => ({
+      studentId: studentUser.id,
+      subjectId: sub.id,
+      date: new Date(Date.now() - (20 - i) * 24 * 60 * 60 * 1000),
+      status: (i === 3 || i === 11) ? "ABSENT" : "PRESENT", // 2 absents out of 20 = 90%
+      markedBy: sub.facultyName,
+    }))
+  );
+  await prisma.attendanceRecord.createMany({ data: attendanceData });
 
   // 8. Assignments
   const assignment1 = await prisma.assignment.create({

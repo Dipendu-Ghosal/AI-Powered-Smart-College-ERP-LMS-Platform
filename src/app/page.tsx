@@ -28,17 +28,16 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { useAuth, UserRole } from "@/context/AuthContext";
+import { UserRole } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 
 export default function HomePage() {
-  const { switchRole } = useAuth();
   const router = useRouter();
 
   const handleLaunchRole = (role: UserRole, targetHref: string) => {
-    switchRole(role);
     router.push(targetHref);
   };
+
 
   const ROLES = [
     {

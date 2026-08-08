@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { useSession, signOut } from "next-auth/react";
 
 export type UserRole = "STUDENT" | "FACULTY" | "HOD" | "ADMIN" | "PLACEMENT_OFFICER" | "LIBRARIAN";
 
@@ -21,7 +22,17 @@ export interface CurrentUser {
   phone?: string;
 }
 
-export const DEMO_PROFILES: Record<UserRole, CurrentUser> = {
+interface AuthContextType {
+  user: CurrentUser | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  logout: () => Promise<void>;
+  refreshSession: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+const DEMO_FALLBACK: Record<UserRole, CurrentUser> = {
   STUDENT: {
     id: "user-student-01",
     name: "Student",
@@ -94,50 +105,62 @@ export const DEMO_PROFILES: Record<UserRole, CurrentUser> = {
   },
 };
 
-interface AuthContextType {
-  user: CurrentUser;
-  switchRole: (role: UserRole) => void;
-  isAuthenticated: boolean;
-  logout: () => void;
-  loginAs: (role: UserRole) => void;
+function mapSessionToUser(sessionUser: any): CurrentUser | null {
+  if (!sessionUser) return null;
+
+  const role = (sessionUser.role as UserRole) || "STUDENT";
+  const fallback = DEMO_FALLBACK[role];
+
+  return {
+    id: sessionUser.id,
+    name: sessionUser.name || fallback.name,
+    email: sessionUser.email || fallback.email,
+    role,
+    avatar: sessionUser.image || fallback.avatar,
+    rollNumber: sessionUser.rollNumber || fallback.rollNumber,
+    employeeId: sessionUser.employeeId || fallback.employeeId,
+    department: sessionUser.department || fallback.department,
+    departmentCode: sessionUser.departmentCode || fallback.departmentCode,
+    semester: sessionUser.semester ?? fallback.semester,
+    batch: sessionUser.batch || fallback.batch,
+    cgpa: sessionUser.cgpa ?? fallback.cgpa,
+    credits: sessionUser.credits ?? fallback.credits,
+    phone: sessionUser.phone || fallback.phone,
+  };
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [currentRole, setCurrentRole] = useState<UserRole>("STUDENT");
-  const [user, setUser] = useState<CurrentUser>(DEMO_PROFILES.STUDENT);
+  const { data: session, status, update } = useSession();
+  const [user, setUser] = useState<CurrentUser | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const savedRole = localStorage.getItem("smart-active-role") as UserRole | null;
-    if (savedRole && DEMO_PROFILES[savedRole]) {
-      setCurrentRole(savedRole);
-      setUser(DEMO_PROFILES[savedRole]);
+    if (status === "loading") return;
+
+    if (session?.user) {
+      setUser(mapSessionToUser(session.user));
+    } else {
+      setUser(null);
     }
-  }, []);
+    setIsLoading(false);
+  }, [session, status]);
 
-  const switchRole = (newRole: UserRole) => {
-    setCurrentRole(newRole);
-    setUser(DEMO_PROFILES[newRole]);
-    localStorage.setItem("smart-active-role", newRole);
+  const logout = async () => {
+    await signOut({ callbackUrl: "/auth/signin" });
   };
 
-  const loginAs = (role: UserRole) => {
-    switchRole(role);
-  };
-
-  const logout = () => {
-    switchRole("STUDENT");
+  const refreshSession = async () => {
+    await update();
   };
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        switchRole,
-        isAuthenticated: true,
+        isAuthenticated: status === "authenticated",
+        isLoading: isLoading || status === "loading",
         logout,
-        loginAs,
+        refreshSession,
       }}
     >
       {children}

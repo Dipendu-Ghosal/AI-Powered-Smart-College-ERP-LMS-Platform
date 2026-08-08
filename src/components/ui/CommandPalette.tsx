@@ -27,7 +27,7 @@ export function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const router = useRouter();
-  const { user, switchRole } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -62,11 +62,11 @@ export function CommandPalette() {
     { title: "Campus Grievance & Complaints", category: "Support", icon: <MessageSquare className="h-4 w-4 text-rose-500" />, href: "/student/complaints" },
 
     // Role Portals
-    { title: "Faculty Workspace", category: "Role Portals", icon: <GraduationCap className="h-4 w-4 text-indigo-500" />, action: () => { switchRole("FACULTY"); router.push("/faculty/dashboard"); } },
-    { title: "HOD Department Analytics", category: "Role Portals", icon: <Layers className="h-4 w-4 text-purple-500" />, action: () => { switchRole("HOD"); router.push("/hod/dashboard"); } },
-    { title: "University Admin Master Console", category: "Role Portals", icon: <ShieldCheck className="h-4 w-4 text-amber-500" />, action: () => { switchRole("ADMIN"); router.push("/admin/dashboard"); } },
-    { title: "Placement Officer Drive Hub", category: "Role Portals", icon: <Briefcase className="h-4 w-4 text-emerald-500" />, action: () => { switchRole("PLACEMENT_OFFICER"); router.push("/placement/dashboard"); } },
-    { title: "Librarian Circulation Desk", category: "Role Portals", icon: <BookOpen className="h-4 w-4 text-cyan-500" />, action: () => { switchRole("LIBRARIAN"); router.push("/librarian/dashboard"); } },
+    { title: "Faculty Workspace", category: "Role Portals", icon: <GraduationCap className="h-4 w-4 text-indigo-500" />, href: "/faculty/dashboard" },
+    { title: "HOD Department Analytics", category: "Role Portals", icon: <Layers className="h-4 w-4 text-purple-500" />, href: "/hod/dashboard" },
+    { title: "University Admin Master Console", category: "Role Portals", icon: <ShieldCheck className="h-4 w-4 text-amber-500" />, href: "/admin/dashboard" },
+    { title: "Placement Officer Drive Hub", category: "Role Portals", icon: <Briefcase className="h-4 w-4 text-emerald-500" />, href: "/placement/dashboard" },
+    { title: "Librarian Circulation Desk", category: "Role Portals", icon: <BookOpen className="h-4 w-4 text-cyan-500" />, href: "/librarian/dashboard" },
   ];
 
   const filtered = COMMANDS.filter(
@@ -78,9 +78,7 @@ export function CommandPalette() {
   const handleSelect = (command: (typeof COMMANDS)[0]) => {
     setIsOpen(false);
     setQuery("");
-    if (command.action) {
-      command.action();
-    } else if (command.href) {
+    if (command.href) {
       router.push(command.href);
     }
   };
@@ -155,7 +153,7 @@ export function CommandPalette() {
             <span>Nav: <kbd className="px-1.5 py-0.5 rounded-md bg-card border border-border text-[10px] font-mono shadow-xs">↑</kbd> <kbd className="px-1.5 py-0.5 rounded-md bg-card border border-border text-[10px] font-mono shadow-xs">↓</kbd></span>
             <span>Select: <kbd className="px-1.5 py-0.5 rounded-md bg-card border border-border text-[10px] font-mono shadow-xs">↵</kbd></span>
           </div>
-          <div>Role: <span className="text-indigo-600 dark:text-indigo-400 font-bold">{user.role}</span></div>
+          <div>Role: <span className="text-indigo-600 dark:text-indigo-400 font-bold">{user?.role || "Guest"}</span></div>
         </div>
       </div>
     </div>

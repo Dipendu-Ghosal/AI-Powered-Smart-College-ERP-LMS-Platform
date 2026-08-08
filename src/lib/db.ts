@@ -15,4 +15,5 @@ if (process.env.NODE_ENV !== "production") {
   global.prisma = db;
 }
 
+export { db as prisma };
 export default db;

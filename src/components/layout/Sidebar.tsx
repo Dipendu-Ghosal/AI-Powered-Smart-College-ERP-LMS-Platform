@@ -48,6 +48,8 @@ export function Sidebar() {
 
   // Navigation schema configured for the current role
   const getNavSections = (): NavSection[] => {
+    if (!user) return [];
+
     if (user.role === "STUDENT") {
       return [
         {

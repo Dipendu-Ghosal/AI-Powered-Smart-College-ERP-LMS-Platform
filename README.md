@@ -18,7 +18,7 @@ A modern, full-stack Next.js & TypeScript campus management and AI-integrated le
   - 💼 **Placement Drive Tracker & Job Applications**
   - ⚡ **Command Palette (Ctrl/Cmd + K)** for instant navigation across the entire ERP
 - **Modern UI/UX**: Built with Tailwind CSS, Lucide icons, Dark/Light mode theme switching, responsive layouts, and interactive animations.
-- **Database & Backend**: Prisma ORM with relational SQLite schema and database seeding.
+- **Database & Backend**: Prisma ORM with PostgreSQL (Neon Cloud) and database seeding.
 
 ---
 
@@ -27,9 +27,12 @@ A modern, full-stack Next.js & TypeScript campus management and AI-integrated le
 - **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **ORM & Database**: [Prisma](https://www.prisma.io/) + SQLite
-- **AI Integration**: [@google/generative-ai](https://www.npmjs.com/package/@google/generative-ai) (Google Gemini Pro / Flash)
-- **Icons & UI Utilities**: [Lucide React](https://lucide.dev/), [clsx](https://github.com/lukeed/clsx), [tailwind-merge](https://github.com/dcastil/tailwind-merge), [framer-motion](https://www.framer.com/motion/)
+- **ORM & Database**: [Prisma](https://www.prisma.io/) + PostgreSQL ([Neon](https://neon.tech/))
+- **Authentication**: [NextAuth.js v5](https://authjs.dev/) (JWT strategy, Credentials provider)
+- **AI Integration**: [@google/generative-ai](https://www.npmjs.com/package/@google/generative-ai) (Google Gemini 1.5 Flash)
+- **Validation**: [Zod](https://zod.dev/) (input validation for auth & API routes)
+- **Charts**: [Recharts](https://recharts.org/) (dashboard visualizations)
+- **Icons & UI Utilities**: [Lucide React](https://lucide.dev/), [clsx](https://github.com/lukeed/clsx), [tailwind-merge](https://github.com/dcastil/tailwind-merge), [framer-motion](https://www.framer.com/motion/), [bcryptjs](https://www.npmjs.com/package/bcryptjs)
 
 ---
 
@@ -56,17 +59,23 @@ Copy the example environment configuration:
 ```bash
 cp .env.example .env
 ```
-Update your `.env` file with your Gemini API key:
+Update your `.env` file with your credentials:
 ```env
-DATABASE_URL="file:./dev.db"
+# PostgreSQL connection string (e.g. Neon, Supabase, or local)
+DATABASE_URL="postgresql://username:password@hostname/dbname?sslmode=require"
+
+# Google Gemini API Key (https://aistudio.google.com/)
 GEMINI_API_KEY="your_google_gemini_api_key_here"
-NEXTAUTH_SECRET="your-nextauth-secret-key"
+
+# Generate a secure secret: openssl rand -base64 32
+NEXTAUTH_SECRET="your-generated-secret-here"
 NEXTAUTH_URL="http://localhost:3000"
 ```
 
 ### 4. Database Setup & Seeding
-Push the database schema and seed initial demo data:
+Generate the Prisma client, push the schema, and seed demo data:
 ```bash
+npx prisma generate
 npm run db:push
 npm run db:seed
 ```
@@ -84,23 +93,42 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to explore t
 
 ```
 ├── prisma/
-│   ├── schema.prisma       # Relational database models
+│   ├── schema.prisma       # 16 relational database models (PostgreSQL)
 │   └── seed.ts             # Seed script for users, roles, courses, & data
 ├── src/
 │   ├── app/
 │   │   ├── (dashboard)/    # Role-based dashboard interfaces
-│   │   ├── api/ai/         # Gemini AI endpoints
+│   │   ├── api/
+│   │   │   ├── ai/chat/    # Gemini AI endpoint (authenticated)
+│   │   │   └── auth/       # NextAuth.js route handlers
+│   │   ├── auth/signin/    # Custom sign-in page
 │   │   ├── globals.css     # Global theme styling
 │   │   ├── layout.tsx      # Root application layout & providers
-│   │   └── page.tsx        # Landing / Authentication portal
+│   │   └── page.tsx        # Landing portal
 │   ├── components/
 │   │   ├── layout/         # Header, Sidebar, Navigation
-│   │   └── ui/             # Reusable UI components
+│   │   └── ui/             # Reusable UI components (Button, Card, Modal, etc.)
 │   ├── context/            # Theme and Auth context state
-│   └── lib/                # Database client & AI utilities
+│   ├── lib/                # Database client, auth config, & AI utilities
+│   └── middleware.ts       # Route protection & role-based access control
 ├── .env.example            # Safe environment template
 └── tailwind.config.ts      # Theme configurations
 ```
+
+---
+
+## 🔐 Demo Accounts
+
+After seeding, you can sign in with any of these accounts (password: `demo123`):
+
+| Role | Email | Dashboard |
+|---|---|---|
+| Student | `student@gmit.edu.in` | `/student/dashboard` |
+| Faculty | `faculty@gmit.edu.in` | `/faculty/dashboard` |
+| HOD | `hod@gmit.edu.in` | `/hod/dashboard` |
+| Admin | `admin@gmit.edu.in` | `/admin/dashboard` |
+| Placement Officer | `placement@gmit.edu.in` | `/placement/dashboard` |
+| Librarian | `librarian@gmit.edu.in` | `/librarian/dashboard` |
 
 ---
 
