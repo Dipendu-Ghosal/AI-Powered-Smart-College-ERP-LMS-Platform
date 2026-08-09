@@ -87,6 +87,37 @@ NEXTAUTH_SECRET="your-generated-secret-here"
 NEXTAUTH_URL="http://localhost:3000"
 ```
 
+### AI features & Gemini integration
+
+- GEMINI_API_KEY: If set, the server will attempt to contact Google Gemini for AI responses. Do NOT commit the API key — keep it in environment variables or a secret manager.
+- NEXT_PUBLIC_AI_ENABLED: Client-side flag (true/false). When false, the AI UI displays that AI is disabled and client attempts to send messages will be blocked.
+- If GEMINI_API_KEY is missing or the AI service is unavailable, the server returns a 503 for AI requests. The client handles 429 (rate-limit) and 503 responses with clear messages in the chat UI.
+
+### Rate limiting
+
+- The AI API implements a rate limiter to prevent abuse:
+  - Uses Redis when REDIS_URL is configured (recommended for production). If Redis is not provided, the app uses an in-memory single-instance fallback (not suitable for horizontally scaled deployments).
+  - Default limits: RATE_LIMIT_MAX requests per RATE_LIMIT_WINDOW_MS (defaults: 20 requests / 60 seconds). Adjust via RATE_LIMIT_MAX and RATE_LIMIT_WINDOW_MS environment variables.
+  - If the rate limit is exceeded, the AI endpoint returns 429 and sets rate-limit headers (X-RateLimit-Remaining, X-RateLimit-Reset).
+
+### Development seed and demo accounts
+
+- Demo accounts are now opt-in for development only. To create demo users when running the seed script, set ENABLE_DEV_SEED=true in your `.env` before running `npm run db:seed`.
+  - Example (dev only):
+    - ENABLE_DEV_SEED=true npm run db:seed
+- Demo accounts and demo passwords SHOULD NOT be used in production.
+
+### Repository cleanup & ignored local files
+
+- Build outputs and local dependencies are ignored (and were removed from the repo index):
+  - .next/ (Next.js build output)
+  - node_modules/
+  - prisma/dev.db (local sqlite db)
+  - tsconfig.tsbuildinfo
+  - .kilo/ (editor/worktree scratch files)
+- Document/ folder is intentionally kept local and ignored by git. If you want collaborators to access those files, store them in a shared drive or a separate docs repository.
+- Note: removing tracked files from the index does not rewrite history. If you need large files purged from git history, a history rewrite (git filter-repo or BFG) and a force-push are required — ask before doing that.
+
 ### 4. Database Setup & Seeding
 Generate the Prisma client, push the schema, and seed demo data:
 ```bash
