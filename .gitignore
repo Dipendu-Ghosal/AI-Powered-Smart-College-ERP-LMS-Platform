@@ -69,3 +69,6 @@ Thumbs.db
 /document/
 *.docx
 *.xlsx
+
+# Editor / tool scratch files
+.kilo/
