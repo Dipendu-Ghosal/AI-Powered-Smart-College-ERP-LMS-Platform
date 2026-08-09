@@ -87,85 +87,90 @@ async function main() {
     },
   });
 
-  // 3. Demo Users (One for each of the 6 roles)
-  const studentUser = await prisma.user.create({
-    data: {
-      email: "student@gmit.edu.in",
-      name: "Aarav Sharma",
-      role: "STUDENT",
-      passwordHash,
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-      phone: "+91 98765 43210",
-      rollNumber: "GMIT/2023/CSE/042",
-      departmentId: cseDept.id,
-      semester: 7,
-      batch: "2023-2027",
-      cgpa: 8.92,
-      credits: 116,
-    },
-  });
+  // 3. Demo Users (One for each of the 6 roles) - only create these in development when ENABLE_DEV_SEED is set to "true"
+  if (process.env.ENABLE_DEV_SEED === "true") {
+    console.log("Seeding demo users (dev-only)");
+    const studentUser = await prisma.user.create({
+      data: {
+        email: "student@gmit.edu.in",
+        name: "Aarav Sharma",
+        role: "STUDENT",
+        passwordHash,
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+        phone: "+91 98765 43210",
+        rollNumber: "GMIT/2023/CSE/042",
+        departmentId: cseDept.id,
+        semester: 7,
+        batch: "2023-2027",
+        cgpa: 8.92,
+        credits: 116,
+      },
+    });
 
-  const facultyUser = await prisma.user.create({
-    data: {
-      email: "faculty@gmit.edu.in",
-      name: "Dr. Radhika Sen",
-      role: "FACULTY",
-      passwordHash,
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
-      phone: "+91 98765 11223",
-      employeeId: "FAC-CSE-108",
-      departmentId: cseDept.id,
-    },
-  });
+    const facultyUser = await prisma.user.create({
+      data: {
+        email: "faculty@gmit.edu.in",
+        name: "Dr. Radhika Sen",
+        role: "FACULTY",
+        passwordHash,
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+        phone: "+91 98765 11223",
+        employeeId: "FAC-CSE-108",
+        departmentId: cseDept.id,
+      },
+    });
 
-  const hodUser = await prisma.user.create({
-    data: {
-      email: "hod@gmit.edu.in",
-      name: "Dr. Amitav Roy",
-      role: "HOD",
-      passwordHash,
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80",
-      phone: "+91 98765 33445",
-      employeeId: "HOD-CSE-001",
-      departmentId: cseDept.id,
-    },
-  });
+    const hodUser = await prisma.user.create({
+      data: {
+        email: "hod@gmit.edu.in",
+        name: "Dr. Amitav Roy",
+        role: "HOD",
+        passwordHash,
+        image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80",
+        phone: "+91 98765 33445",
+        employeeId: "HOD-CSE-001",
+        departmentId: cseDept.id,
+      },
+    });
 
-  const adminUser = await prisma.user.create({
-    data: {
-      email: "admin@gmit.edu.in",
-      name: "Principal S. K. Mukherjee",
-      role: "ADMIN",
-      passwordHash,
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-      phone: "+91 98765 55667",
-      employeeId: "ADM-MAIN-001",
-    },
-  });
+    const adminUser = await prisma.user.create({
+      data: {
+        email: "admin@gmit.edu.in",
+        name: "Principal S. K. Mukherjee",
+        role: "ADMIN",
+        passwordHash,
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+        phone: "+91 98765 55667",
+        employeeId: "ADM-MAIN-001",
+      },
+    });
 
-  const placementUser = await prisma.user.create({
-    data: {
-      email: "placement@gmit.edu.in",
-      name: "Prof. Priya Verma",
-      role: "PLACEMENT_OFFICER",
-      passwordHash,
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
-      phone: "+91 98765 77889",
-      employeeId: "TPO-CELL-022",
-    },
-  });
+    const placementUser = await prisma.user.create({
+      data: {
+        email: "placement@gmit.edu.in",
+        name: "Prof. Priya Verma",
+        role: "PLACEMENT_OFFICER",
+        passwordHash,
+        image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+        phone: "+91 98765 77889",
+        employeeId: "TPO-CELL-022",
+      },
+    });
 
-  const librarianUser = await prisma.user.create({
-    data: {
-      email: "librarian@gmit.edu.in",
-      name: "M. K. Nandi",
-      role: "LIBRARIAN",
-      passwordHash,
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
-      phone: "+91 98765 99001",
-      employeeId: "LIB-CENTRAL-007",
-    },
-  });
+    const librarianUser = await prisma.user.create({
+      data: {
+        email: "librarian@gmit.edu.in",
+        name: "M. K. Nandi",
+        role: "LIBRARIAN",
+        passwordHash,
+        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+        phone: "+91 98765 99001",
+        employeeId: "LIB-CENTRAL-007",
+      },
+    });
+  } else {
+    console.log("Skipping dev demo user seed. Set ENABLE_DEV_SEED=true to create demo users.");
+  }
 
   // 4. Subjects
   const subAi = await prisma.subject.create({

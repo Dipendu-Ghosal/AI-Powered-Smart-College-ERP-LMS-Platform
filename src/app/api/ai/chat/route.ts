@@ -3,6 +3,9 @@ import { auth } from "@/lib/auth";
 import { generateAIResponse, AI_AGENTS } from "@/lib/gemini";
 import { z } from "zod";
 
+import { checkRateLimit } from "@/lib/rateLimiter";
+
+
 const chatRequestSchema = z.object({
   agentKey: z.string().max(30).optional(),
   message: z.string().min(1, "Message is required").max(4000, "Message too long"),
@@ -28,6 +31,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Rate limiting (Redis-backed when configured, otherwise in-memory fallback)
+    const userId = (session.user as any)?.id || (session.user as any)?.email || "anonymous";
+    const rl = await checkRateLimit(userId);
+    if (!rl.allowed) {
+      return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429, headers: { "X-RateLimit-Remaining": "0", "X-RateLimit-Reset": String(rl.reset) } });
+    }
+
     // Input validation
     const body = await req.json();
     const parsed = chatRequestSchema.safeParse(body);
@@ -44,14 +54,20 @@ export async function POST(req: NextRequest) {
     // Validate agent key against whitelist
     const resolvedAgent = agentKey && AI_AGENTS[agentKey] ? agentKey : "tutor";
 
-    const responseText = await generateAIResponse(resolvedAgent, message, history || []);
+    // Generate AI response
+    try {
+      const responseText = await generateAIResponse(resolvedAgent, message, history || []);
 
-    return NextResponse.json({
-      success: true,
-      agentKey: resolvedAgent,
-      reply: responseText,
-      timestamp: new Date().toISOString(),
-    });
+      return NextResponse.json({
+        success: true,
+        agentKey: resolvedAgent,
+        reply: responseText,
+        timestamp: new Date().toISOString(),
+      });
+    } catch (err: any) {
+      console.error("AI generation failed:", err?.message || err);
+      return NextResponse.json({ error: "AI service unavailable", details: err?.message }, { status: 503 });
+    }
   } catch (error: any) {
     console.error("AI API Error:", error);
     return NextResponse.json(
@@ -60,4 +76,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-

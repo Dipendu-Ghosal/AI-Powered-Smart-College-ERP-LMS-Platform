@@ -244,30 +244,35 @@ export async function generateAIResponse(
   history: { role: "user" | "model"; parts: string }[] = []
 ): Promise<string> {
   const agent = AI_AGENTS[agentKey] || AI_AGENTS.tutor;
-  
-  if (apiKey) {
-    try {
-      const model = genAI.getGenerativeModel({
-        model: "gemini-1.5-flash",
-        systemInstruction: agent.systemPrompt,
-      });
 
-      const chat = model.startChat({
-        history: history.map((h) => ({
-          role: h.role,
-          parts: [{ text: h.parts }],
-        })),
-      });
-
-      const result = await chat.sendMessage(userMessage);
-      return result.response.text();
-    } catch (err: any) {
-      console.warn("Gemini API direct call returned error, using high-quality local academic engine:", err.message);
-      return getSmartFallbackResponse(agentKey, userMessage);
-    }
+  // Explicitly fail when Gemini API key is not configured to avoid misleading local fallbacks
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY not configured");
   }
 
-  return getSmartFallbackResponse(agentKey, userMessage);
+  // Sanitize and limit input sizes to protect downstream models and cost
+  const safeMessage = String(userMessage).slice(0, 2000);
+  const safeHistory = (history || [])
+    .slice(0, 50)
+    .map((h) => ({ role: h.role, parts: String(h.parts).slice(0, 1000) }));
+
+  try {
+    const model = genAI.getGenerativeModel({
+      model: "gemini-1.5-flash",
+      systemInstruction: agent.systemPrompt,
+    });
+
+    const chat = model.startChat({
+      history: safeHistory.map((h) => ({ role: h.role, parts: [{ text: h.parts }] })),
+    });
+
+    const result = await chat.sendMessage(safeMessage);
+    return result.response.text();
+  } catch (err: any) {
+    console.error("Gemini API error:", err?.message || err);
+    // Surface the error up so callers can choose how to respond (503, fallback, etc.)
+    throw err;
+  }
 }
 
 function getSmartFallbackResponse(agentKey: string, prompt: string): string {

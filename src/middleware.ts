@@ -1,5 +1,4 @@
-import { auth } from "@/lib/auth";
-import { getDashboardRoute } from "@/lib/auth";
+import { auth, getDashboardRoute, hasPermission } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
 const PROTECTED_ROUTES = [
@@ -9,6 +8,7 @@ const PROTECTED_ROUTES = [
   "/admin",
   "/placement",
   "/librarian",
+  "/api/ai",
 ];
 
 const PUBLIC_ROUTES = [
@@ -20,8 +20,8 @@ const PUBLIC_ROUTES = [
 
 export default auth((req) => {
   const { nextUrl } = req;
-  const isLoggedIn = !!req.auth;
-  const userRole = (req.auth?.user as any)?.role;
+  const isLoggedIn = !!req.auth?.user;
+  const userRole = (req.auth?.user as any)?.role || null;
 
   const isProtectedRoute = PROTECTED_ROUTES.some((route) =>
     nextUrl.pathname.startsWith(route)
@@ -40,9 +40,14 @@ export default auth((req) => {
     return NextResponse.next();
   }
 
-  // Protect dashboard routes
+  // Protect listed routes
   if (isProtectedRoute) {
     if (!isLoggedIn) {
+      // For API requests return JSON 401, for page requests redirect to signin
+      if (nextUrl.pathname.startsWith("/api")) {
+        return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+      }
+
       const callbackUrl = encodeURIComponent(nextUrl.pathname);
       return NextResponse.redirect(
         new URL(`/auth/signin?callbackUrl=${callbackUrl}`, nextUrl)
@@ -51,8 +56,13 @@ export default auth((req) => {
 
     // Role-based access control
     const requiredRole = getRequiredRole(nextUrl.pathname);
-    if (requiredRole && !hasRequiredRole(userRole, requiredRole)) {
-      return NextResponse.redirect(new URL("/unauthorized", nextUrl));
+    if (requiredRole) {
+      if (!userRole || !hasPermission(userRole as any, requiredRole as any)) {
+        if (nextUrl.pathname.startsWith("/api")) {
+          return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+        }
+        return NextResponse.redirect(new URL("/unauthorized", nextUrl));
+      }
     }
   }
 

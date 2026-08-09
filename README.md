@@ -67,7 +67,20 @@ Update your `.env` file with your credentials:
 DATABASE_URL="postgresql://username:password@hostname/dbname?sslmode=require"
 
 # Google Gemini API Key (https://aistudio.google.com/)
+# Required for AI features to function. Leave empty to disable AI features.
 GEMINI_API_KEY="your_google_gemini_api_key_here"
+
+# Toggle AI feature availability on the client (true/false). When false, UI shows AI disabled message.
+NEXT_PUBLIC_AI_ENABLED="true"
+
+# If using Redis for rate limiting, set REDIS_URL (e.g., redis://:password@host:port)
+REDIS_URL=""
+# Optional rate limiter tuning
+RATE_LIMIT_WINDOW_MS="60000"
+RATE_LIMIT_MAX="20"
+
+# Seed demo users only in development by setting this to "true"
+ENABLE_DEV_SEED="false"
 
 # Generate a secure secret: openssl rand -base64 32
 NEXTAUTH_SECRET="your-generated-secret-here"
@@ -119,9 +132,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to explore t
 
 ---
 
-## 🔐 Demo Accounts
+## 🔐 Demo Accounts (development only)
 
-After seeding, you can sign in with any of these accounts (password: `demo123`):
+Demo accounts are part of the seed script but will only be created when `ENABLE_DEV_SEED` is set to `true` in your `.env` file. This prevents accidental demo user creation in production environments.
+
+When enabled, the seed creates the following dev users (password: `demo123`):
 
 | Role | Email | Dashboard |
 |---|---|---|

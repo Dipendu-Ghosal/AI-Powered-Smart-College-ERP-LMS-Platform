@@ -27,6 +27,8 @@ import {
   Zap,
 } from "lucide-react";
 import { AI_AGENTS } from "@/lib/gemini";
+
+const AI_ENABLED = process.env.NEXT_PUBLIC_AI_ENABLED === "true";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -89,6 +91,20 @@ Try asking anything or select a recommended prompt below.`,
     const textToSend = customPrompt || inputMessage;
     if (!textToSend.trim() || isLoading) return;
 
+    // Client-side guard when AI is disabled via env
+    if (!AI_ENABLED) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `ai-disabled-${Date.now()}`,
+          role: "assistant",
+          content: "⚠️ AI is currently disabled. Contact the administrator or enable AI in config.",
+          timestamp: "Just now",
+        },
+      ]);
+      return;
+    }
+
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
       role: "user",
@@ -109,6 +125,32 @@ Try asking anything or select a recommended prompt below.`,
           message: textToSend,
         }),
       });
+
+      if (res.status === 429) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `ai-rate-${Date.now()}`,
+            role: "assistant",
+            content: "⏳ Rate limit exceeded. Please wait a moment and try again.",
+            timestamp: "Just now",
+          },
+        ]);
+        return;
+      }
+
+      if (res.status === 503) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `ai-503-${Date.now()}`,
+            role: "assistant",
+            content: "⚠️ AI service is currently unavailable. Please try later.",
+            timestamp: "Just now",
+          },
+        ]);
+        return;
+      }
 
       const data = await res.json();
 
@@ -241,6 +283,11 @@ Try asking anything or select a recommended prompt below.`,
 
   return (
     <div className="flex flex-col lg:flex-row h-[calc(100vh-7.5rem)] gap-4 animate-fade-in">
+      {!AI_ENABLED && (
+        <div className="absolute left-1/2 top-4 -translate-x-1/2 z-50 bg-amber-500/10 border border-amber-500/20 text-amber-700 px-4 py-2 rounded-xl text-sm">
+          ⚠️ AI features are currently disabled. Contact your administrator to enable AI services.
+        </div>
+      )}
       {/* 1. Left Sidebar: 14 Specialized AI Agent Selector */}
       <div className="w-full lg:w-80 flex flex-col bg-card rounded-3xl border border-border/80 shadow-xs overflow-hidden shrink-0">
         <div className="p-4 border-b border-border/60 bg-secondary/40">

@@ -8,14 +8,7 @@ import { GraduationCap, Eye, EyeOff, Loader2, Shield, Sparkles, Bot } from "luci
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-const DEMO_ACCOUNTS = [
-  { email: "student@gmit.edu.in", password: "demo123", role: "Student", color: "text-indigo-600" },
-  { email: "faculty@gmit.edu.in", password: "demo123", role: "Faculty", color: "text-emerald-600" },
-  { email: "hod@gmit.edu.in", password: "demo123", role: "HOD", color: "text-purple-600" },
-  { email: "admin@gmit.edu.in", password: "demo123", role: "Admin", color: "text-amber-600" },
-  { email: "placement@gmit.edu.in", password: "demo123", role: "Placement Officer", color: "text-rose-600" },
-  { email: "librarian@gmit.edu.in", password: "demo123", role: "Librarian", color: "text-cyan-600" },
-];
+// Demo accounts removed for security. Use seeded dev-only scripts if needed.
 
 export default function SignInPage() {
   const searchParams = useSearchParams();
@@ -55,32 +48,6 @@ export default function SignInPage() {
     }
   };
 
-  const handleDemoLogin = async (demoEmail: string, demoPassword: string) => {
-    setIsLoading(true);
-    setEmail(demoEmail);
-    setPassword(demoPassword);
-    setFormError("");
-
-    try {
-      const result = await signIn("credentials", {
-        email: demoEmail,
-        password: demoPassword,
-        redirect: false,
-        callbackUrl,
-      });
-
-      if (result?.error) {
-        setFormError("Demo login failed");
-      } else if (result?.ok) {
-        router.push(callbackUrl);
-        router.refresh();
-      }
-    } catch {
-      setFormError("An error occurred. Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background gradient-mesh flex items-center justify-center p-4">
@@ -159,41 +126,6 @@ export default function SignInPage() {
           </Button>
         </form>
 
-        {/* Demo Accounts */}
-        <div className="mt-8 space-y-4">
-          <div className="flex items-center gap-2 text-center">
-            <div className="flex-1 border-t border-border/80" />
-            <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">Demo Accounts</span>
-            <div className="flex-1 border-t border-border/80" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            {DEMO_ACCOUNTS.map((account) => (
-              <Button
-                key={account.email}
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => handleDemoLogin(account.email, account.password)}
-                disabled={isLoading}
-                className={cn(
-                  "h-auto py-3 text-left gap-3",
-                  "hover:bg-indigo-500/5 hover:border-indigo-500/30"
-                )}
-              >
-                <div className="flex-1 text-left">
-                  <p className="font-semibold text-sm">{account.role}</p>
-                  <p className="text-[11px] text-muted-foreground font-mono">{account.email}</p>
-                </div>
-                <Bot className="h-4 w-4 text-pink-500" />
-              </Button>
-            ))}
-          </div>
-
-          <p className="text-center text-[11px] text-muted-foreground">
-            All demo accounts use password: <code className="font-mono bg-secondary px-1.5 py-0.5 rounded">demo123</code>
-          </p>
-        </div>
 
         {/* Footer */}
         <div className="mt-8 text-center text-xs text-muted-foreground">
