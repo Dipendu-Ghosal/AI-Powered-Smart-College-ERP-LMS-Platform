@@ -98,7 +98,7 @@ export function Header() {
           </Badge>
           <Badge variant="ai" size="sm">
             <Sparkles className="h-3 w-3 mr-1 text-pink-500" />
-            Gemini 2.5 Flash Active
+            AI Model Active
           </Badge>
           {currentTime && (
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono bg-secondary/60 px-2.5 py-1 rounded-full border border-border/60">

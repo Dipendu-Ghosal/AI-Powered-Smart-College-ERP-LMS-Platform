@@ -121,7 +121,7 @@ export default function HomePage() {
               className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-pink-500/10 border border-pink-500/25 text-pink-700 dark:text-pink-300 text-xs font-bold hover:bg-pink-500/20 transition-all shadow-xs cursor-pointer"
             >
               <Bot className="h-4 w-4 text-pink-500" />
-              14 Gemini AI Agents
+              14 AI Agents
             </button>
             <Button
               variant="gradient"
@@ -150,7 +150,7 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed font-normal">
-            The unified digital campus platform built for Tier-1 engineering colleges and universities. Featuring 14 Gemini-powered academic agents, attendance forecasting, adaptive exams, placement tracking, and instant 1-click role testing across 6 personas.
+            The unified digital campus platform built for Tier-1 engineering colleges and universities. Featuring 14 AI-powered academic agents, attendance forecasting, adaptive exams, placement tracking, and instant 1-click role testing across 6 personas.
           </p>
         </div>
 
@@ -178,7 +178,7 @@ export default function HomePage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-8">
           <div className="p-5 rounded-3xl glass-card text-left space-y-1">
             <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-heading">14 Agents</div>
-            <p className="text-xs text-muted-foreground font-medium">Gemini 2.5 Academic Hub</p>
+            <p className="text-xs text-muted-foreground font-medium">AI Academic Hub</p>
           </div>
           <div className="p-5 rounded-3xl glass-card text-left space-y-1">
             <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-heading">6 Personas</div>

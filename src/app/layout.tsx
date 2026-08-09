@@ -21,8 +21,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "AI Smart College ERP + LMS | Tier-1 Autonomous Digital Campus",
   description:
-    "An AI-First Academic Ecosystem for Engineering & Higher Education with 14 Gemini-powered Agents, LMS, Placement Portal, Attendance, Digital Library, and Smart ERP Workflows.",
-  keywords: ["College ERP", "LMS", "AI Tutor", "Student Dashboard", "Next.js", "Gemini AI", "Smart Campus"],
+    "An AI-First Academic Ecosystem for Engineering & Higher Education with 14 AI-powered Agents, LMS, Placement Portal, Attendance, Digital Library, and Smart ERP Workflows.",
+  keywords: ["College ERP", "LMS", "AI Tutor", "Student Dashboard", "Next.js", "Smart Campus"],
 };
 
 export default function RootLayout({

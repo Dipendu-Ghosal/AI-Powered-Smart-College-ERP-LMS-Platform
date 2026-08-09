@@ -1,4 +1,4 @@
-# 🎓 AI-Powered Smart College ERP + Learning Management System (LMS)
+# 🎓 Smart College ERP + Learning Management System (LMS)
 
 A modern, full-stack Next.js & TypeScript campus management and AI-integrated learning platform designed for higher education institutions.
 
@@ -9,7 +9,7 @@ A modern, full-stack Next.js & TypeScript campus management and AI-integrated le
 ## 🚀 Features
 
 - **Multi-Role Dashboards**: Custom interfaces and views tailored for **Students**, **Faculty**, **HODs**, **Admins**, **Librarians**, and **Placement Officers**.
-- **🤖 Integrated AI Socratic Tutor & Assistant**: Powered by Google Gemini AI to assist students with concept explanations, assignment troubleshooting, and personalized study paths.
+- **🤖 Integrated Socratic Tutor & Assistant**: Assist students with concept explanations, assignment troubleshooting, and personalized study paths.
 - **Academic & ERP Modules**:
   - 📊 **Attendance & Timetable Tracking**
   - 📚 **Course Materials & Assignment Submissions**
@@ -31,10 +31,35 @@ A modern, full-stack Next.js & TypeScript campus management and AI-integrated le
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **ORM & Database**: [Prisma](https://www.prisma.io/) + PostgreSQL ([Neon](https://neon.tech/))
 - **Authentication**: [NextAuth.js v5](https://authjs.dev/) (JWT strategy, Credentials provider)
-- **AI Integration**: [@google/generative-ai](https://www.npmjs.com/package/@google/generative-ai) (Google Gemini 1.5 Flash)
+- **AI Integration**: [@google/generative-ai](https://www.npmjs.com/package/@google/generative-ai)
 - **Validation**: [Zod](https://zod.dev/) (input validation for auth & API routes)
 - **Charts**: [Recharts](https://recharts.org/) (dashboard visualizations)
 - **Icons & UI Utilities**: [Lucide React](https://lucide.dev/), [clsx](https://github.com/lukeed/clsx), [tailwind-merge](https://github.com/dcastil/tailwind-merge), [framer-motion](https://www.framer.com/motion/), [bcryptjs](https://www.npmjs.com/package/bcryptjs)
+
+---
+
+## 🏁 Getting Started
+
+### 1. Prerequisites
+- Node.js (v18 or higher)
+- npm, yarn, or pnpm
+
+### 2. Installation
+Clone the repository:
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd "AI-Powered Smart College ERP + Learning Management System"
+```
+
+Install dependencies:
+```bash
+npm install
+```
+
+### 3. Environment Variables
+Copy the example environment configuration:
+```bash
+cp .env.example .env
 
 ---
 
@@ -66,13 +91,6 @@ Update your `.env` file with your credentials:
 # PostgreSQL connection string (e.g. Neon, Supabase, or local)
 DATABASE_URL="postgresql://username:password@hostname/dbname?sslmode=require"
 
-# Google Gemini API Key (https://aistudio.google.com/)
-# Required for AI features to function. Leave empty to disable AI features.
-GEMINI_API_KEY="your_google_gemini_api_key_here"
-
-# Toggle AI feature availability on the client (true/false). When false, UI shows AI disabled message.
-NEXT_PUBLIC_AI_ENABLED="true"
-
 # If using Redis for rate limiting, set REDIS_URL (e.g., redis://:password@host:port)
 REDIS_URL=""
 # Optional rate limiter tuning
@@ -87,15 +105,9 @@ NEXTAUTH_SECRET="your-generated-secret-here"
 NEXTAUTH_URL="http://localhost:3000"
 ```
 
-### AI features & Gemini integration
-
-- GEMINI_API_KEY: If set, the server will attempt to contact Google Gemini for AI responses. Do NOT commit the API key — keep it in environment variables or a secret manager.
-- NEXT_PUBLIC_AI_ENABLED: Client-side flag (true/false). When false, the AI UI displays that AI is disabled and client attempts to send messages will be blocked.
-- If GEMINI_API_KEY is missing or the AI service is unavailable, the server returns a 503 for AI requests. The client handles 429 (rate-limit) and 503 responses with clear messages in the chat UI.
-
 ### Rate limiting
 
-- The AI API implements a rate limiter to prevent abuse:
+- The API implements a rate limiter to prevent abuse:
   - Uses Redis when REDIS_URL is configured (recommended for production). If Redis is not provided, the app uses an in-memory single-instance fallback (not suitable for horizontally scaled deployments).
   - Default limits: RATE_LIMIT_MAX requests per RATE_LIMIT_WINDOW_MS (defaults: 20 requests / 60 seconds). Adjust via RATE_LIMIT_MAX and RATE_LIMIT_WINDOW_MS environment variables.
   - If the rate limit is exceeded, the AI endpoint returns 429 and sets rate-limit headers (X-RateLimit-Remaining, X-RateLimit-Reset).
@@ -145,7 +157,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to explore t
 │   ├── app/
 │   │   ├── (dashboard)/    # Role-based dashboard interfaces
 │   │   ├── api/
-│   │   │   ├── ai/chat/    # Gemini AI endpoint (authenticated)
+│   │   │   ├── ai/chat/    # AI endpoint (authenticated)
 │   │   │   └── auth/       # NextAuth.js route handlers
 │   │   ├── auth/signin/    # Custom sign-in page
 │   │   ├── globals.css     # Global theme styling

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -57,7 +58,7 @@ export function Sidebar() {
           items: [
             { title: "Dashboard", href: "/student/dashboard", icon: <LayoutDashboard className="h-4 w-4" /> },
             { title: "LMS & Courses", href: "/student/courses", icon: <BookOpen className="h-4 w-4" />, badge: "4 Active" },
-            { title: "14-Agent AI Hub", href: "/student/ai-tutor", icon: <Sparkles className="h-4 w-4 text-pink-500" />, badge: "Gemini", badgeColor: "bg-pink-500/10 text-pink-700 dark:text-pink-300 border-pink-500/25" },
+            { title: "14-Agent AI Hub", href: "/student/ai-tutor", icon: <Sparkles className="h-4 w-4 text-pink-500" />, badge: "AI", badgeColor: "bg-pink-500/10 text-pink-700 dark:text-pink-300 border-pink-500/25" },
             { title: "Attendance Track", href: "/student/attendance", icon: <CheckCircle2 className="h-4 w-4" />, badge: "88%" },
           ],
         },
